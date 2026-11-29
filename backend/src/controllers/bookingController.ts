@@ -21,7 +21,7 @@ export const getBookingById = async (
   try {
     const result = await prisma.booking.findUnique({
       where: { bookingId: id },
-      include: { venue: { select: { name: true, imageUrl: true } } },
+      include: { venue: { select: { name: true, imageURL: true } } },
     });
 
     if (!result) {
