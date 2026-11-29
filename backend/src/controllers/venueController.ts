@@ -1,4 +1,5 @@
 import type { Request, Response } from 'express';
+import { prisma } from '../utils/prisma.ts';
 import pgPool from '../connectionPostgres.ts';
 
 const pgDatabase = pgPool;
@@ -24,28 +25,32 @@ interface Amenity {
 
 export const getVenues = async (_req: Request, res: Response) => {
   try {
-    const result = await pgDatabase.query<Venue>(
-      `SELECT 
-        Venue.venueid AS "venueId", 
-        Venue.cityid AS "cityId",
-        Venue.name,
-        Venue.street,
-        Venue.postalnumber AS "postalNumber",
-        Venue.description,
-        Venue.space,
-        Venue.capacity,
-        Venue.priceperhour AS "pricePerHour",
-        Venue.imageurl AS "imageURL",
-        City.name AS "cityName"
-       FROM Venue
-       JOIN City ON Venue.cityId = City.cityId`,
-    );
-    if (result.rows.length === 0) {
+    const result = await prisma.venue.findMany({
+      include: {
+        city: { select: { name: true } },
+      },
+    });
+
+    if (result.length === 0) {
       return res
         .status(404)
         .json({ error: 'Venues not found', success: false });
     }
-    res.status(200).json(result.rows);
+
+    const venues = result.map((venue) => ({
+      venueId: venue.venueId,
+      cityId: venue.cityId,
+      name: venue.name,
+      cityName: venue.city.name,
+      street: venue.street,
+      postalNumber: venue.postalNumber,
+      description: venue.description,
+      space: venue.space,
+      capacity: venue.capacity,
+      pricePerHour: venue.pricePerHour,
+      imageURL: venue.imageURL,
+    }));
+    res.status(200).json(venues);
   } catch (err) {
     console.error('Error fetching venues:', err);
 
@@ -110,14 +115,13 @@ export const getVenueById = async (
   res: Response,
 ) => {
   const { id } = req.params;
-  const sqlQuery = `SELECT
-   v.venueId AS "venueId", v.cityId AS "cityId", v.name AS "name", c.name AS "cityName", v.street AS "street", v.postalNumber AS "postalNumber", v.description AS "description", v.space AS "space", v.capacity AS "capacity", v.pricePerHour AS "pricePerHour", v.imageurl AS "imageURL"
-   FROM Venue v
-   JOIN City c ON v.cityId = c.cityId
-   WHERE v.venueId = $1`;
+
   try {
-    const result = await pgDatabase.query<Venue>(sqlQuery, [id]);
-    if (result.rows.length === 0) {
+    const result = await prisma.venue.findUnique({
+      where: { venueId: Number(id) },
+      include: { city: true },
+    });
+    if (!result) {
       return res.status(404).json({ error: 'Venue not found', success: false });
     }
     const amenities = await pgDatabase.query<Amenity>(
@@ -127,7 +131,20 @@ export const getVenueById = async (
        WHERE va.venueId = $1`,
       [id],
     );
-    res.status(200).json({ ...result.rows[0], amenities: amenities.rows });
+    res.status(200).json({
+      venueId: result.venueId,
+      cityId: result.cityId,
+      name: result.name,
+      cityName: result.city.name,
+      street: result.street,
+      postalNumber: result.postalNumber,
+      description: result.description,
+      space: result.space,
+      capacity: result.capacity,
+      pricePerHour: result.pricePerHour,
+      imageURL: result.imageURL,
+      amenities: amenities.rows,
+    });
   } catch (err) {
     console.error('Error fetchig venue:', err);
     return res
@@ -283,10 +300,12 @@ export const deleteVenue = async (
   res: Response,
 ) => {
   const { id } = req.params;
-  const sqlQuery = 'DELETE FROM Venue WHERE venueId = $1';
+
   try {
-    const result = await pgDatabase.query<Venue>(sqlQuery, [id]);
-    if (result.rowCount === 0) {
+    const result = await prisma.venue.deleteMany({
+      where: { venueId: Number(id) },
+    });
+    if (result.count === 0) {
       res.status(404).json({ error: 'Venue not found', success: false });
     } else {
       res.status(200).json({
