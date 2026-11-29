@@ -37,7 +37,7 @@ export const getBookingById = async (
       startTime: result.startTime,
       endTime: result.endTime,
       venueName: result.venue.name,
-      venueImageURL: result.venue.imageUrl,
+      venueImageURL: result.venue.imageURL,
     });
   } catch (err) {
     console.error('Error fetching booking:', err);
