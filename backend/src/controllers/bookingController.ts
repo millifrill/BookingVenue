@@ -1,8 +1,6 @@
 import type { Request, Response } from 'express';
-import pgPool from '../connectionPostgres.ts';
 import { createBookingId } from '../utils/createBookingId.ts';
-
-const pgDatabase = pgPool;
+import { prisma } from '../utils/prisma.ts';
 
 interface Booking {
   bookingId: string;
@@ -21,21 +19,26 @@ export const getBookingById = async (
 ) => {
   const { id } = req.params;
   try {
-    const result = await pgDatabase.query<Booking>(
-      `SELECT b.bookingId AS "bookingId", b.venueId AS "venueId", b.firstName AS "firstName", b.lastName AS "lastName", b.startTime AS "startTime", b.endTime AS "endTime",
-      v.name AS "venueName",
-      v.imageURL AS "venueImageURL"
-      FROM Booking b
-      JOIN Venue v ON b.venueId = v.venueId
-      WHERE b.bookingId = $1`,
-      [id],
-    );
-    if (result.rows.length === 0) {
+    const result = await prisma.booking.findUnique({
+      where: { bookingId: id },
+      include: { venue: { select: { name: true, imageUrl: true } } },
+    });
+
+    if (!result) {
       return res
         .status(404)
         .json({ error: 'Booking not found', success: false });
     }
-    return res.status(200).json(result.rows[0]);
+    return res.status(200).json({
+      bookingId: result.bookingId,
+      venueId: result.venueId,
+      firstName: result.firstName,
+      lastName: result.lastName,
+      startTime: result.startTime,
+      endTime: result.endTime,
+      venueName: result.venue.name,
+      venueImageURL: result.venue.imageUrl,
+    });
   } catch (err) {
     console.error('Error fetching booking:', err);
     return res
@@ -77,33 +80,41 @@ export const createBooking = async (req: Request, res: Response) => {
   do {
     bookingId = createBookingId();
 
-    const existingId = await pgDatabase.query<{ bookingId: string }>(
-      'SELECT bookingId FROM Booking WHERE bookingId = $1',
-      [bookingId],
-    );
+    const existingId = await prisma.booking.findUnique({
+      where: { bookingId },
+      select: { bookingId: true },
+    });
 
-    isIdExisting = existingId.rows.length > 0;
+    isIdExisting = existingId !== null;
   } while (isIdExisting);
 
   try {
-    const existingBookings = await pgDatabase.query<Booking>(
-      `SELECT * FROM Booking
-     WHERE venueId = $1
-     AND ((startTime < $2 AND endTime > $3) OR (startTime < $4 AND endTime > $5) OR (startTime >= $6 AND endTime <= $7))`,
-      [venueId, et, et, st, st, st, et],
-    );
+    const conflictingBooking = await prisma.booking.findFirst({
+      where: {
+        venueId,
+        startTime: { lt: et },
+        endTime: { gt: st },
+      },
+      select: { bookingId: true },
+    });
 
-    if (existingBookings.rows.length > 0) {
+    if (conflictingBooking) {
       return res.status(409).json({
         error: 'Venue is already booked within the selected time range',
         success: false,
       });
     }
 
-    await pgDatabase.query(
-      'INSERT INTO Booking (bookingId, venueId, firstName, lastName, startTime, endTime) VALUES ($1, $2, $3, $4, $5, $6)',
-      [bookingId, venueId, firstName, lastName, st, et],
-    );
+    await prisma.booking.create({
+      data: {
+        bookingId,
+        venueId,
+        firstName,
+        lastName,
+        startTime: st,
+        endTime: et,
+      },
+    });
 
     return res.status(201).json({
       message: 'Booking created successfully',
@@ -112,7 +123,7 @@ export const createBooking = async (req: Request, res: Response) => {
     });
   } catch (err) {
     console.error('Error creating booking:', err);
-    if ((err as { code?: string }).code === '23503') {
+    if ((err as { code?: string }).code === 'P2003') {
       return res.status(400).json({
         error: 'Invalid venueId',
         success: false,
@@ -160,12 +171,10 @@ export const updateBooking = async (
   }
 
   try {
-    const bookings = await pgDatabase.query<{ venueId: number }>(
-      'SELECT venueId AS "venueId" FROM Booking WHERE bookingId = $1',
-      [id],
-    );
-
-    const booking = bookings.rows[0];
+    const booking = await prisma.booking.findUnique({
+      where: { bookingId: id },
+      select: { venueId: true },
+    });
 
     if (!booking) {
       return res.status(404).json({
@@ -174,27 +183,27 @@ export const updateBooking = async (
       });
     }
 
-    const { venueId } = booking;
+    const conflictingBooking = await prisma.booking.findFirst({
+      where: {
+        bookingId: { not: id },
+        venueId: booking.venueId,
+        startTime: { lt: et },
+        endTime: { gt: st },
+      },
+      select: { bookingId: true },
+    });
 
-    const existingBookings = await pgDatabase.query<Booking>(
-      `SELECT * FROM Booking
-     WHERE venueId = $1
-     AND bookingId != $2
-     AND ((startTime < $3 AND endTime > $4) OR (startTime < $5 AND endTime > $6) OR (startTime >= $7 AND endTime <= $8))`,
-      [venueId, id, et, et, st, st, st, et],
-    );
-
-    if (existingBookings.rows.length > 0) {
+    if (conflictingBooking) {
       return res.status(409).json({
         error: 'Venue is already booked within the selected time range',
         success: false,
       });
     }
 
-    await pgDatabase.query(
-      'UPDATE Booking SET startTime = $1, endTime = $2 WHERE bookingId = $3',
-      [st, et, id],
-    );
+    await prisma.booking.update({
+      where: { bookingId: id },
+      data: { startTime: st, endTime: et },
+    });
 
     return res.status(200).json({
       message: 'Booking updated successfully',
@@ -216,11 +225,10 @@ export const deleteBooking = async (
 ) => {
   const { id } = req.params;
   try {
-    const result = await pgDatabase.query(
-      'DELETE FROM Booking WHERE bookingId = $1',
-      [id],
-    );
-    if (result.rowCount === 0) {
+    const result = await prisma.booking.deleteMany({
+      where: { bookingId: id },
+    });
+    if (result.count === 0) {
       return res
         .status(404)
         .json({ error: 'Booking not found', success: false });
