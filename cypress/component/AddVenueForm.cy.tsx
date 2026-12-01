@@ -128,3 +128,86 @@ describe('AddVenueForm', () => {
     );
   });
 });
+
+describe('AddVenueForm with initial values', () => {
+  const INITIAL = {
+    cityId: 2,
+    name: 'Havsutsikten',
+    street: 'Storgatan 1',
+    postalNumber: '21122',
+    description: 'Nära havet',
+    space: 120,
+    capacity: 40,
+    pricePerHour: 900,
+    imageURL: 'https://example.com/hav.jpg',
+  };
+
+  beforeEach(() => {
+    cy.mount(
+      <AddVenueForm
+        cities={CITIES}
+        onAdd={cy.stub().as('onAdd')}
+        initialValues={INITIAL}
+        submitLabel='Spara ändringar'
+      />,
+    );
+  });
+
+  it('Given initial values, When the form is shown, Then every field is filled with the current venue information', () => {
+    cy.getByRole('textbox', { name: 'Namn' }).should(
+      'have.value',
+      'Havsutsikten',
+    );
+    cy.getByRole('combobox', { name: 'Stad' }).should('have.value', '2');
+    cy.getByRole('textbox', { name: 'Gatuadress' }).should(
+      'have.value',
+      'Storgatan 1',
+    );
+    cy.getByRole('textbox', { name: 'Postnummer' }).should(
+      'have.value',
+      '21122',
+    );
+    cy.getByRole('textbox', { name: 'Yta (m²)' }).should('have.value', '120');
+    cy.getByRole('textbox', { name: 'Max antal personer' }).should(
+      'have.value',
+      '40',
+    );
+    cy.getByRole('textbox', { name: 'Pris per timme (kr)' }).should(
+      'have.value',
+      '900',
+    );
+    cy.getByRole('textbox', { name: 'Beskrivning (valfritt)' }).should(
+      'have.value',
+      'Nära havet',
+    );
+    cy.getByRole('textbox', { name: 'Bild-URL (valfritt)' }).should(
+      'have.value',
+      'https://example.com/hav.jpg',
+    );
+  });
+
+  it('Given a submit label, When the form is shown, Then the button uses that label', () => {
+    cy.getByRole('button', { name: 'Spara ändringar' }).should('be.visible');
+    cy.getByRole('button', { name: 'Lägg till lokal' }).should('not.exist');
+  });
+
+  it('Given a filled form, When the admin changes the name and saves, Then onAdd is called with the changed venue', () => {
+    cy.getByRole('textbox', { name: 'Namn' }).clear().type('Havsutsikten 2');
+
+    cy.getByRole('button', { name: 'Spara ändringar' }).click();
+
+    cy.get('@onAdd').should('have.been.calledOnceWith', {
+      ...INITIAL,
+      name: 'Havsutsikten 2',
+    });
+  });
+
+  it('Given a filled form, When the admin clears the name and saves, Then an error is shown and nothing is saved', () => {
+    cy.getByRole('textbox', { name: 'Namn' }).clear();
+
+    cy.getByRole('button', { name: 'Spara ändringar' }).click();
+
+    cy.contains('Ange namn').should('be.visible');
+    cy.get('@onAdd').should('not.have.been.called');
+  });
+});

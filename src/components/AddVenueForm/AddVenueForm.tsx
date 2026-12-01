@@ -20,18 +20,37 @@ export type NewVenue = {
 export type AddVenueFormProps = {
   cities: City[];
   onAdd: (venue: NewVenue) => void;
+  initialValues?: NewVenue;
+  submitLabel?: string;
 };
 
-export default function AddVenueForm({ cities, onAdd }: AddVenueFormProps) {
-  const [name, setName] = useState('');
-  const [cityId, setCityId] = useState('');
-  const [street, setStreet] = useState('');
-  const [postalNumber, setPostalNumber] = useState('');
-  const [space, setSpace] = useState('');
-  const [capacity, setCapacity] = useState('');
-  const [pricePerHour, setPricePerHour] = useState('');
-  const [description, setDescription] = useState('');
-  const [imageURL, setImageURL] = useState('');
+export default function AddVenueForm({
+  cities,
+  onAdd,
+  initialValues,
+  submitLabel = 'Lägg till lokal',
+}: AddVenueFormProps) {
+  const [name, setName] = useState(initialValues?.name ?? '');
+  const [cityId, setCityId] = useState(
+    initialValues ? String(initialValues.cityId) : '',
+  );
+  const [street, setStreet] = useState(initialValues?.street ?? '');
+  const [postalNumber, setPostalNumber] = useState(
+    initialValues?.postalNumber ?? '',
+  );
+  const [space, setSpace] = useState(
+    initialValues ? String(initialValues.space) : '',
+  );
+  const [capacity, setCapacity] = useState(
+    initialValues ? String(initialValues.capacity) : '',
+  );
+  const [pricePerHour, setPricePerHour] = useState(
+    initialValues ? String(initialValues.pricePerHour) : '',
+  );
+  const [description, setDescription] = useState(
+    initialValues?.description ?? '',
+  );
+  const [imageURL, setImageURL] = useState(initialValues?.imageURL ?? '');
   const [errors, setErrors] = useState<VenueErrors>({});
 
   function handleNumberChange(setValue: (value: string) => void) {
@@ -238,7 +257,7 @@ export default function AddVenueForm({ cities, onAdd }: AddVenueFormProps) {
         className={styles['full-width']}
         variant='primary'
         type='submit'>
-        Lägg till lokal
+        {submitLabel}
       </Button>
     </Form>
   );
