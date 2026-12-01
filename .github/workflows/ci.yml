@@ -46,6 +46,7 @@ jobs:
       - name: Install backend dependencie
         run: npm ci
         working-directory: ./backend
+      - run: npm run build --prefix backend
       - name: Cypress run
         uses: cypress-io/github-action@v7
         with:
