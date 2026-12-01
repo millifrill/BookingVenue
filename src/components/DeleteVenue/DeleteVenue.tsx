@@ -1,0 +1,69 @@
+import styles from './DeleteVenue.module.css';
+import axios from 'axios';
+import { API_URL } from '../../utils/constants';
+import type { Venue } from '../../types/Venue';
+import { useVenueContext } from '../../context/VenueContext/useVenueContext';
+import { useAdminAuth } from '../../context/AdminContext/useAdminContext';
+import { Button } from 'react-bootstrap';
+import VenueCard from '../VenueCard/VenueCard'
+
+export default function DeleteVenue({ venue }: { venue: Venue }) {
+  const { token, setIsLoggedIn, setToken } = useAdminAuth();
+  const { allVenues, setAllVenues, setAlert } = useVenueContext();
+
+  async function handleDelete() {
+    try {
+      await axios.delete(`${API_URL}/venue/${venue.venueId}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      setAllVenues((venues) =>
+        venues.filter((item) => item.venueId !== venue.venueId),
+      );
+      setAlert({
+        variant: 'success',
+        text: `Borttagning lyckades. ${venue.name} togs bort.`,
+      });
+    } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 409) {
+        setAlert({
+          variant: 'danger',
+          text: `Borttagning misslyckades. ${venue.name} har aktiva bokningar.`,
+        });
+        return;
+      }
+      if (axios.isAxiosError(error) && error.response?.status === 404) {
+        setAlert({
+          variant: 'danger',
+          text: 'Borttagning misslyckades. Lokalen hittades inte.',
+        });
+        return;
+      }
+      if (
+        axios.isAxiosError(error) &&
+        (error.response?.status === 401 || error.response?.status === 403)
+      ) {
+        setToken(null);
+        setIsLoggedIn(false);
+        setAlert({
+          variant: 'danger',
+          text: `Borttagning misslyckades. Du är inte längre inloggad.`,
+        });
+        return;
+      }
+      setAlert({
+        variant: 'danger',
+        text: 'Borttagning misslyckades. Något gick fel.',
+      });
+    }
+  }
+  return (
+    <div>
+        <VenueCard venue={allVenues[0]} />
+        <Button
+          className={styles['delete-btn']}
+          onClick={handleDelete}>
+          Ta bort
+        </Button>
+    </div>
+  );
+}
