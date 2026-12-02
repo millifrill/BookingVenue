@@ -8,7 +8,7 @@ import { useState } from 'react';
 import styles from './AdminPage.module.css';
 
 export default function AdminPage() {
-  const { isLoggedIn, setIsLoggedIn, setToken, token } = useAdminAuth();
+  const { isLoggedIn, setIsLoggedIn, setToken } = useAdminAuth();
   const { allVenues, alert } = useVenueContext();
   const [venueId, setVenueId] = useState('');
   const venue = allVenues.find((v) => String(v.venueId) === venueId);
