@@ -16,6 +16,7 @@ export const VENUE_SPACE_MESSAGE = 'Ange en yta större än 0';
 export const VENUE_CAPACITY_MESSAGE = 'Ange ett antal personer större än 0';
 export const VENUE_PRICE_MESSAGE = 'Ange ett pris större än 0';
 export const VENUE_ADDED_MESSAGE = 'Lokalen har lagts till';
+export const VENUE_UPDATED_MESSAGE = 'Lokalen har uppdaterats';
 export const LOGGED_OUT_MESSAGE = 'Du är inte längre inloggad, logga in igen';
 
 export const LOCALE = 'sv-SE';
