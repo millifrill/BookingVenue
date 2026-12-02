@@ -10,7 +10,6 @@ import { filterByCity } from '../utils/filterByCity';
 import { filterByArea } from '../utils/filterByArea';
 import { filterByCapacity } from '../utils/filterByCapacity';
 import { getCities } from '../utils/getCities';
-import { Alert } from 'react-bootstrap';
 import DateTimeFilter, {
   type DateTimeFilterValue,
 } from '../components/DateTimeFilter/DateTimeFilter';
@@ -20,7 +19,7 @@ import { API_URL } from '../utils/constants';
 import { validateBookingTime } from '../utils/validateBookingTime';
 
 function HomePage() {
-  const { allVenues, alert } = useVenueContext();
+  const { allVenues } = useVenueContext();
   const [cityId, setCityId] = useState<number | null>(null);
   const [minSpace, setMinSpace] = useState<number | null>(null);
   const [capacity, setCapacity] = useState<number | null>(1);
@@ -76,13 +75,6 @@ function HomePage() {
   return (
     <>
       <Hero />
-      {alert && (
-        <Alert
-          className='alert'
-          variant={alert.variant}>
-          {alert.text}
-        </Alert>
-      )}
       <FilterBar>
         <CityFilter
           cities={getCities(allVenues)}

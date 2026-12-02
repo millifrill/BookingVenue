@@ -5,11 +5,11 @@ import type { Venue } from '../../types/Venue';
 import { useVenueContext } from '../../context/VenueContext/useVenueContext';
 import { useAdminAuth } from '../../context/AdminContext/useAdminContext';
 import { Button } from 'react-bootstrap';
-import VenueCard from '../VenueCard/VenueCard';
+import VenueCard from '../../components/VenueCard/VenueCard';
 
 export default function DeleteVenue({ venue }: { venue: Venue }) {
   const { token, setIsLoggedIn, setToken } = useAdminAuth();
-  const { allVenues, setAllVenues, setAlert } = useVenueContext();
+  const { setAllVenues, setAlert } = useVenueContext();
 
   async function handleDelete() {
     try {
@@ -58,7 +58,7 @@ export default function DeleteVenue({ venue }: { venue: Venue }) {
   }
   return (
     <div>
-      <VenueCard venue={allVenues[0]} />
+      <VenueCard venue={venue} />
       <Button
         className={styles['delete-btn']}
         onClick={handleDelete}>
