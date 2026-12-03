@@ -67,6 +67,7 @@ export default function EditVenue({ venue }: EditVenueProps) {
         onAdd={handleSave}
         initialValues={initialValues}
         submitLabel='Spara ändringar'
+        idPrefix='edit-'
       />
       {message && <p role='status'>{message}</p>}
       {saveError && (
