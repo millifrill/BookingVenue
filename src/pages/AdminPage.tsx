@@ -1,18 +1,15 @@
-import { Button, Form, Alert } from 'react-bootstrap';
+import { Button, Alert } from 'react-bootstrap';
 import { Navigate } from 'react-router-dom';
 import { useAdminAuth } from '../context/AdminContext/useAdminContext';
 import AddVenue from '../components/AddVenue/AddVenue';
 import EditVenue from '../components/EditVenue/EditVenue';
 import DeleteVenue from '../components/DeleteVenue/DeleteVenue';
 import { useVenueContext } from '../context/VenueContext/useVenueContext';
-import { useState } from 'react';
 import styles from './AdminPage.module.css';
 
 export default function AdminPage() {
   const { isLoggedIn, setIsLoggedIn, setToken } = useAdminAuth();
-  const { allVenues, alert } = useVenueContext();
-  const [venueId, setVenueId] = useState('');
-  const venue = allVenues.find((v) => String(v.venueId) === venueId);
+  const { alert } = useVenueContext();
 
   function logOut() {
     setIsLoggedIn(false);
@@ -43,28 +40,7 @@ export default function AdminPage() {
         <AddVenue />
       </section>
       <section className={styles['handle-venue']}>
-        <Form.Group controlId='adminId'>
-          <Form.Label>Lokal</Form.Label>
-          <Form.Select
-            value={venue ? venueId : ''}
-            onChange={(e) => setVenueId(e.target.value)}>
-            <option value=''>Välj lokal...</option>
-            {allVenues.map((v) => (
-              <option
-                key={v.venueId}
-                value={v.venueId}>
-                {v.name}
-              </option>
-            ))}
-          </Form.Select>
-        </Form.Group>
-        {venue && (
-          <EditVenue
-            key={venue.venueId}
-            venue={venue}
-          />
-        )}
-        {venue && <DeleteVenue venue={venue} />}
+        <DeleteVenue />
       </section>
     </>
   );
