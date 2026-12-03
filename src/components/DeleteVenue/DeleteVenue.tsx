@@ -60,7 +60,9 @@ export default function DeleteVenue() {
   }
   return (
     <div className={styles['delete-venue']}>
-      <Form.Group controlId='adminId' className={styles['form']}>
+      <Form.Group
+        controlId='adminId'
+        className={styles['form']}>
         <Form.Label>Lokal</Form.Label>
         <Form.Select
           value={venue ? venueId : ''}
@@ -84,10 +86,7 @@ export default function DeleteVenue() {
             Ta bort lokal
           </Button>
           {/*Ska redigera och ta bort knapp vara på samma sida? isf bör denna component ändra namn till EditVenue*/}
-          <Button
-            onClick={() => {}}>
-            Redigera lokal
-          </Button>
+          <Button onClick={() => {}}>Redigera lokal</Button>
         </section>
       )}
     </div>
