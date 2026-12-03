@@ -12,7 +12,7 @@ export default function DeleteVenue() {
   const { allVenues, setAllVenues, setAlert } = useVenueContext();
   const [venueId, setVenueId] = useState('');
   const venue = allVenues.find((v) => String(v.venueId) === venueId);
-  
+
   async function handleDelete() {
     try {
       await axios.delete(`${API_URL}/venue/${venue?.venueId}`, {
@@ -59,29 +59,37 @@ export default function DeleteVenue() {
     }
   }
   return (
-    <div>
-      <Form.Group controlId='adminId'>
-          <Form.Label>Lokal</Form.Label>
-          <Form.Select
-            value={venue ? venueId : ''}
-            onChange={(e) => setVenueId(e.target.value)}>
-            <option value=''>Välj lokal...</option>
-            {allVenues.map((v) => (
-              <option
-                key={v.venueId}
-                value={v.venueId}>
-                {v.name}
-              </option>
-            ))}
-          </Form.Select>
-        </Form.Group>
-        {venue && <><VenueCard venue={venue} />
-      <Button
-        className={styles['delete-btn']}
-        onClick={handleDelete}>
-        Ta bort
-      </Button></>}
-      
+    <div className={styles['delete-venue']}>
+      <Form.Group controlId='adminId' className={styles['form']}>
+        <Form.Label>Lokal</Form.Label>
+        <Form.Select
+          value={venue ? venueId : ''}
+          onChange={(e) => setVenueId(e.target.value)}>
+          <option value=''>Välj lokal...</option>
+          {allVenues.map((v) => (
+            <option
+              key={v.venueId}
+              value={v.venueId}>
+              {v.name}
+            </option>
+          ))}
+        </Form.Select>
+      </Form.Group>
+      {venue && (
+        <section className={styles['card-deleteBtn']}>
+          <VenueCard venue={venue} />
+          <Button
+            className={styles['delete-btn']}
+            onClick={handleDelete}>
+            Ta bort lokal
+          </Button>
+          {/*Ska redigera och ta bort knapp vara på samma sida? isf bör denna component ändra namn till EditVenue*/}
+          <Button
+            onClick={() => {}}>
+            Redigera lokal
+          </Button>
+        </section>
+      )}
     </div>
   );
 }
