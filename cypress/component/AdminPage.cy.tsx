@@ -59,7 +59,7 @@ describe('AdminPage edit venue', () => {
     cy.contains('button', 'Spara ändringar').should('not.exist');
   });
 
-  it('Given a venue is chosen, When the page is shown, Then the edit form is filled with that venue', () => {
+  it('Given the admin page is shown, When a venue is chosen, Then the edit form is filled with that venue', () => {
     mountAdminPage();
 
     cy.getByRole('combobox', { name: 'Lokal' }).select('Havsutsikten');
