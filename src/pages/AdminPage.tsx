@@ -2,6 +2,7 @@ import { Button, Form, Alert } from 'react-bootstrap';
 import { Navigate } from 'react-router-dom';
 import { useAdminAuth } from '../context/AdminContext/useAdminContext';
 import AddVenue from '../components/AddVenue/AddVenue';
+import EditVenue from '../components/EditVenue/EditVenue';
 import DeleteVenue from '../components/DeleteVenue/DeleteVenue';
 import { useVenueContext } from '../context/VenueContext/useVenueContext';
 import { useState } from 'react';
@@ -57,6 +58,12 @@ export default function AdminPage() {
             ))}
           </Form.Select>
         </Form.Group>
+        {venue && (
+          <EditVenue
+            key={venue.venueId}
+            venue={venue}
+          />
+        )}
         {venue && <DeleteVenue venue={venue} />}
       </section>
     </>

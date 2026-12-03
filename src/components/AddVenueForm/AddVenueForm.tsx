@@ -22,6 +22,7 @@ export type AddVenueFormProps = {
   onAdd: (venue: NewVenue) => void;
   initialValues?: NewVenue;
   submitLabel?: string;
+  idPrefix?: string;
 };
 
 export default function AddVenueForm({
@@ -29,6 +30,7 @@ export default function AddVenueForm({
   onAdd,
   initialValues,
   submitLabel = 'Lägg till lokal',
+  idPrefix = '',
 }: AddVenueFormProps) {
   const [name, setName] = useState(initialValues?.name ?? '');
   const [cityId, setCityId] = useState(
@@ -94,7 +96,7 @@ export default function AddVenueForm({
       noValidate>
       <Form.Group
         className={styles['field']}
-        controlId='venueName'>
+        controlId={`${idPrefix}venueName`}>
         <Form.Label>Namn</Form.Label>
         <Form.Control
           className={styles['input']}
@@ -112,7 +114,7 @@ export default function AddVenueForm({
       </Form.Group>
       <Form.Group
         className={styles['field']}
-        controlId='venueCity'>
+        controlId={`${idPrefix}venueCity`}>
         <Form.Label>Stad</Form.Label>
         <Form.Select
           className={styles['input']}
@@ -137,7 +139,7 @@ export default function AddVenueForm({
       </Form.Group>
       <Form.Group
         className={styles['field']}
-        controlId='venueStreet'>
+        controlId={`${idPrefix}venueStreet`}>
         <Form.Label>Gatuadress</Form.Label>
         <Form.Control
           className={styles['input']}
@@ -155,7 +157,7 @@ export default function AddVenueForm({
       </Form.Group>
       <Form.Group
         className={styles['field']}
-        controlId='venuePostalNumber'>
+        controlId={`${idPrefix}venuePostalNumber`}>
         <Form.Label>Postnummer</Form.Label>
         <Form.Control
           className={styles['input']}
@@ -173,7 +175,7 @@ export default function AddVenueForm({
       </Form.Group>
       <Form.Group
         className={styles['field']}
-        controlId='venueSpace'>
+        controlId={`${idPrefix}venueSpace`}>
         <Form.Label>Yta (m²)</Form.Label>
         <Form.Control
           className={styles['input']}
@@ -193,7 +195,7 @@ export default function AddVenueForm({
       </Form.Group>
       <Form.Group
         className={styles['field']}
-        controlId='venueCapacity'>
+        controlId={`${idPrefix}venueCapacity`}>
         <Form.Label>Max antal personer</Form.Label>
         <Form.Control
           className={styles['input']}
@@ -213,7 +215,7 @@ export default function AddVenueForm({
       </Form.Group>
       <Form.Group
         className={styles['field']}
-        controlId='venuePricePerHour'>
+        controlId={`${idPrefix}venuePricePerHour`}>
         <Form.Label>Pris per timme (kr)</Form.Label>
         <Form.Control
           className={styles['input']}
@@ -233,7 +235,7 @@ export default function AddVenueForm({
       </Form.Group>
       <Form.Group
         className={styles['field']}
-        controlId='venueDescription'>
+        controlId={`${idPrefix}venueDescription`}>
         <Form.Label>Beskrivning (valfritt)</Form.Label>
         <Form.Control
           className={styles['input']}
@@ -244,7 +246,7 @@ export default function AddVenueForm({
       </Form.Group>
       <Form.Group
         className={styles['field']}
-        controlId='venueImageUrl'>
+        controlId={`${idPrefix}venueImageUrl`}>
         <Form.Label>Bild-URL (valfritt)</Form.Label>
         <Form.Control
           className={styles['input']}
