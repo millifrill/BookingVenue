@@ -78,7 +78,7 @@ export default function DeleteVenue() {
         </Form.Select>
       </Form.Group>
       {venue && (
-        <section className={styles['card-deleteBtn']}>
+        <section className={styles['card-delete']}>
           <VenueCard venue={venue} />
           <Button
             className={styles['delete-btn']}
