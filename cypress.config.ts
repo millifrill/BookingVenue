@@ -32,6 +32,7 @@ export default defineConfig({
       await addCucumberPreprocessorPlugin(on, config);
 
       process.loadEnvFile('./backend/.env');
+      config.env.adminPassword = process.env.ADMIN_PASSWORD;
 
       on('task', {
         resetAndSeedDatabase() {
