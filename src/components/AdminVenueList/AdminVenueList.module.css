@@ -1,0 +1,11 @@
+.admin-venue-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.venue-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
