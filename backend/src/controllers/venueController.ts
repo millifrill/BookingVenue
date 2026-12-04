@@ -315,7 +315,7 @@ export const deleteVenue = async (
     }
   } catch (err) {
     console.error('Error deleting venue:', err);
-    if ((err as { code?: string }).code === '23503') {
+    if ((err as { code?: string }).code === 'P2003') {
       return res.status(409).json({
         error: 'Cannot delete a venue with bookings',
         success: false,
