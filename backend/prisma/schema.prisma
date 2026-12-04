@@ -68,10 +68,11 @@ model VenueAmenity {
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 model BlockedTime {
-  blockedTimeId Int      @map("blockedtimeid") @id @default(autoincrement())
+  blockedTimeId Int      @id @default(autoincrement()) @map("blockedtimeid")
   venueId       Int      @map("venueid")
   startTime     DateTime @map("starttime") @db.Timestamp(6)
   endTime       DateTime @map("endtime") @db.Timestamp(6)
   venue         Venue    @relation(fields: [venueId], references: [venueId], onDelete: NoAction, onUpdate: NoAction)
+
   @@map("blockedtime")
 }
