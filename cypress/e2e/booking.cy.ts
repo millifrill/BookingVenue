@@ -60,7 +60,9 @@ describe('Booking', () => {
     confirmBooking('Anna', 'Svensson');
 
     cy.wait('@createBooking').its('response.statusCode').should('eq', 409);
-    cy.contains('Lokalen är redan bokad under den tiden').should('be.visible');
+    cy.contains('Lokalen är inte tillgänglig under den tiden').should(
+      'be.visible',
+    );
     cy.contains('Bokningen är bekräftad').should('not.exist');
   });
 });

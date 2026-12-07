@@ -70,6 +70,7 @@ model VenueAmenity {
 model BlockedTime {
   blockedTimeId Int      @id @default(autoincrement()) @map("blockedtimeid")
   venueId       Int      @map("venueid")
+  reason        String   @db.VarChar(255)
   startTime     DateTime @map("starttime") @db.Timestamp(6)
   endTime       DateTime @map("endtime") @db.Timestamp(6)
   venue         Venue    @relation(fields: [venueId], references: [venueId], onDelete: NoAction, onUpdate: NoAction)

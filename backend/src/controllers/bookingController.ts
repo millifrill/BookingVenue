@@ -105,6 +105,23 @@ export const createBooking = async (req: Request, res: Response) => {
       });
     }
 
+    const conflictingBlockedTime = await prisma.blockedTime.findFirst({
+      where: {
+        venueId,
+        startTime: { lt: et },
+        endTime: { gt: st },
+      },
+      select: { blockedTimeId: true },
+    });
+
+    if (conflictingBlockedTime) {
+      return res.status(409).json({
+        error:
+          'The venue is blocked within the selected time range and cannot be booked',
+        success: false,
+      });
+    }
+
     await prisma.booking.create({
       data: {
         bookingId,
@@ -196,6 +213,23 @@ export const updateBooking = async (
     if (conflictingBooking) {
       return res.status(409).json({
         error: 'Venue is already booked within the selected time range',
+        success: false,
+      });
+    }
+
+    const conflictingBlockedTime = await prisma.blockedTime.findFirst({
+      where: {
+        venueId: booking.venueId,
+        startTime: { lt: et },
+        endTime: { gt: st },
+      },
+      select: { blockedTimeId: true },
+    });
+
+    if (conflictingBlockedTime) {
+      return res.status(409).json({
+        error:
+          'The venue is blocked within the selected time range and cannot be booked',
         success: false,
       });
     }
