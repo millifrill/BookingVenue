@@ -58,11 +58,11 @@ export default function DeleteVenue({ venue }: { venue: Venue }) {
   return (
     <div>
       {venue && (
-          <Button
-            variant={'outline-danger'}
-            onClick={handleDelete}>
-            <Trash /> Ta bort
-          </Button>
+        <Button
+          variant={'outline-danger'}
+          onClick={handleDelete}>
+          <Trash /> Ta bort
+        </Button>
       )}
     </div>
   );

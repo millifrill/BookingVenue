@@ -19,7 +19,8 @@ export default function AdminVenueCard({ venue }: { venue: Venue }) {
       </section>
       <section className={styles['admin-buttons']}>
         <DeleteVenue venue={venue} />
-        <DeleteVenue venue={venue} /> {/* Ska bytas ut mot Ändra knapp, satt den här för att kunna styla css tillfälligt */}
+        <DeleteVenue venue={venue} />{' '}
+        {/* Ska bytas ut mot Ändra knapp, satt den här för att kunna styla css tillfälligt */}
       </section>
     </article>
   );
