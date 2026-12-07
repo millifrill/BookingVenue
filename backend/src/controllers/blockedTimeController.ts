@@ -93,3 +93,33 @@ export const createBlockedTime = async (req: Request, res: Response) => {
       .json({ error: 'Failed to create blocking', success: false });
   }
 };
+
+export const deleteBlockedTime = async (
+  req: Request<
+    { id: string },
+    { message?: string; success: boolean; error?: string }
+  >,
+  res: Response,
+) => {
+  const { id } = req.params;
+
+  try {
+    const result = await prisma.blockedTime.deleteMany({
+      where: { blockedTimeId: Number(id) },
+    });
+    if (result.count === 0) {
+      return res
+        .status(404)
+        .json({ error: 'Blocked time not found', success: false });
+    }
+    return res.status(200).json({
+      message: 'Blocked time deleted successfully',
+      success: true,
+    });
+  } catch (err) {
+    console.error('Error deleting blocked time:', err);
+    return res
+      .status(500)
+      .json({ error: 'Failed to delete blocked time', success: false });
+  }
+};
