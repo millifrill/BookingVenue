@@ -18,7 +18,8 @@ export default function AdminVenueCard({ venue }: { venue: Venue }) {
         </span>
       </section>
       <section className={styles['admin-buttons']}>
-        <DeleteVenue venue={venue} /></section>
+        <DeleteVenue venue={venue} />
+      </section>
     </article>
   );
 }
