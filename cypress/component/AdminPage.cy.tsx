@@ -53,36 +53,25 @@ const mountAdminPage = () => {
 };
 
 describe('AdminPage edit venue', () => {
-  it('Given no venue is chosen, When the page is shown, Then no edit form is shown', () => {
+  it('Given the admin page is shown, When the admin clicks edit on a venue, Then the edit form opens in a dialog', () => {
     mountAdminPage();
 
-    cy.contains('button', 'Spara ändringar').should('not.exist');
-  });
+    cy.getByRole('button', { name: 'Ändra Kajplatsen' }).click();
 
-  it('Given the admin page is shown, When a venue is chosen, Then the edit form is filled with that venue', () => {
-    mountAdminPage();
-
-    cy.getByRole('combobox', { name: 'Lokal' }).select('Havsutsikten');
-
-    cy.contains('form', 'Spara ändringar').within(() => {
-      cy.getByRole('textbox', { name: 'Namn' }).should(
-        'have.value',
-        'Havsutsikten',
-      );
-    });
-  });
-
-  it('Given another venue is chosen, When the choice changes, Then the edit form shows the new venue', () => {
-    mountAdminPage();
-
-    cy.getByRole('combobox', { name: 'Lokal' }).select('Havsutsikten');
-    cy.getByRole('combobox', { name: 'Lokal' }).select('Kajplatsen');
-
-    cy.contains('form', 'Spara ändringar').within(() => {
+    cy.get('[role="dialog"]').within(() => {
       cy.getByRole('textbox', { name: 'Gatuadress' }).should(
         'have.value',
         'Hamngatan 5',
       );
     });
+  });
+
+  it('Given a venue is chosen in the dropdown, When it is shown, Then it can be removed but no edit form is shown', () => {
+    mountAdminPage();
+
+    cy.getByRole('combobox', { name: 'Lokal' }).select('Havsutsikten');
+
+    cy.getByRole('button', { name: 'Ta bort lokal' }).should('be.visible');
+    cy.contains('button', 'Spara ändringar').should('not.exist');
   });
 });
