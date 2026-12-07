@@ -47,8 +47,8 @@ export const getVenues = async (_req: Request, res: Response) => {
       description: venue.description,
       space: venue.space,
       capacity: venue.capacity,
-      pricePerHour: venue.pricePerHour,
-      imageURL: venue.imageURL,
+      pricePerHour: venue.priceperHour,
+      imageURL: venue.imageUrl,
     }));
     res.status(200).json(venues);
   } catch (err) {

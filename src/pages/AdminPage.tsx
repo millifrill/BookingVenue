@@ -7,6 +7,7 @@ import DeleteVenue from '../components/DeleteVenue/DeleteVenue';
 import { useVenueContext } from '../context/VenueContext/useVenueContext';
 import { useState } from 'react';
 import styles from './AdminPage.module.css';
+import AdminVenueCard from '../components/AdminVenueCard/AdminVenueCard';
 
 export default function AdminPage() {
   const { isLoggedIn, setIsLoggedIn, setToken } = useAdminAuth();
@@ -65,6 +66,12 @@ export default function AdminPage() {
           />
         )}
         {venue && <DeleteVenue venue={venue} />}
+        {allVenues.map((v) => (
+          <AdminVenueCard
+            key={v.venueId}
+            venue={v}
+          />
+        ))}
       </section>
     </>
   );
