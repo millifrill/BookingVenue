@@ -1,6 +1,7 @@
 import { MemoryRouter } from 'react-router-dom';
 import AdminVenueList from '../../src/components/AdminVenueList/AdminVenueList';
 import { VenueContext } from '../../src/context/VenueContext/useVenueContext';
+import { AdminAuthContext } from '../../src/context/AdminContext/useAdminContext';
 import type { Venue } from '../../src/types/Venue';
 
 const makeVenue = (overrides: Partial<Venue>): Venue => ({
@@ -24,18 +25,26 @@ const VENUES = [makeVenue({}), makeVenue({ venueId: 2, name: 'Kajplatsen' })];
 const mountAdminVenueList = () => {
   cy.mount(
     <MemoryRouter>
-      <VenueContext.Provider
+      <AdminAuthContext.Provider
         value={{
-          allVenues: VENUES,
-          errorMsg: null,
-          setErrorMsg: cy.stub(),
-          setAllVenues: cy.stub(),
-          alert: null,
-          setAlert: cy.stub(),
-          reloadVenues: cy.stub(),
+          isLoggedIn: true,
+          setIsLoggedIn: cy.stub(),
+          token: 'test-token',
+          setToken: cy.stub(),
         }}>
-        <AdminVenueList onEdit={cy.stub().as('onEdit')} />
-      </VenueContext.Provider>
+        <VenueContext.Provider
+          value={{
+            allVenues: VENUES,
+            errorMsg: null,
+            setErrorMsg: cy.stub(),
+            setAllVenues: cy.stub(),
+            alert: null,
+            setAlert: cy.stub(),
+            reloadVenues: cy.stub(),
+          }}>
+          <AdminVenueList />
+        </VenueContext.Provider>
+      </AdminAuthContext.Provider>
     </MemoryRouter>,
   );
 };
@@ -48,11 +57,27 @@ describe('AdminVenueList', () => {
     cy.getByRole('button', { name: 'Ändra Kajplatsen' }).should('be.visible');
   });
 
-  it('Given the list is shown, When the admin clicks edit, Then onEdit is called with that venue', () => {
+  it('Given the list is shown, When the admin clicks edit, Then a dialog is filled with that venue', () => {
     mountAdminVenueList();
 
     cy.getByRole('button', { name: 'Ändra Kajplatsen' }).click();
 
-    cy.get('@onEdit').should('have.been.calledOnceWith', VENUES[1]);
+    cy.get('[role="dialog"]').within(() => {
+      cy.getByRole('textbox', { name: 'Namn' }).should(
+        'have.value',
+        'Kajplatsen',
+      );
+    });
+  });
+
+  it('Given the dialog is open, When the admin closes it, Then the dialog is gone', () => {
+    mountAdminVenueList();
+    cy.getByRole('button', { name: 'Ändra Kajplatsen' }).click();
+
+    cy.get('[role="dialog"]').within(() => {
+      cy.getByRole('button', { name: 'Close' }).click();
+    });
+
+    cy.get('[role="dialog"]').should('not.exist');
   });
 });
