@@ -71,7 +71,7 @@ describe('AdminPage edit venue', () => {
 
     cy.getByRole('combobox', { name: 'Lokal' }).select('Havsutsikten');
 
-    cy.getByRole('button', { name: 'Ta bort lokal' }).should('be.visible');
+    cy.getByRole('button', { name: 'Ta bort' }).should('be.visible');
     cy.contains('button', 'Spara ändringar').should('not.exist');
   });
 });

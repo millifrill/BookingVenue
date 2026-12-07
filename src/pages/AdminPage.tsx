@@ -1,4 +1,4 @@
-import { Button, Form, Alert } from 'react-bootstrap';
+import { Button, Alert } from 'react-bootstrap';
 import { Navigate } from 'react-router-dom';
 import { useAdminAuth } from '../context/AdminContext/useAdminContext';
 import AddVenue from '../components/AddVenue/AddVenue';
@@ -12,7 +12,7 @@ import AdminVenueCard from '../components/AdminVenueCard/AdminVenueCard';
 export default function AdminPage() {
   const { isLoggedIn, setIsLoggedIn, setToken } = useAdminAuth();
   const { allVenues, alert } = useVenueContext();
-  const [venueId, setVenueId] = useState('');
+  const [venueId] = useState('');
   const venue = allVenues.find((v) => String(v.venueId) === venueId);
 
   function logOut() {
@@ -44,21 +44,6 @@ export default function AdminPage() {
         <AddVenue />
       </section>
       <section className={styles['handle-venue']}>
-        <Form.Group controlId='adminId'>
-          <Form.Label>Lokal</Form.Label>
-          <Form.Select
-            value={venue ? venueId : ''}
-            onChange={(e) => setVenueId(e.target.value)}>
-            <option value=''>Välj lokal...</option>
-            {allVenues.map((v) => (
-              <option
-                key={v.venueId}
-                value={v.venueId}>
-                {v.name}
-              </option>
-            ))}
-          </Form.Select>
-        </Form.Group>
         {venue && <DeleteVenue venue={venue} />}
         {allVenues.map((v) => (
           <AdminVenueCard
