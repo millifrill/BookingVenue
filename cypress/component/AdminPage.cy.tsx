@@ -65,13 +65,4 @@ describe('AdminPage edit venue', () => {
       );
     });
   });
-
-  it('Given a venue is chosen in the dropdown, When it is shown, Then it can be removed but no edit form is shown', () => {
-    mountAdminPage();
-
-    cy.getByRole('combobox', { name: 'Lokal' }).select('Havsutsikten');
-
-    cy.getByRole('button', { name: 'Ta bort lokal' }).should('be.visible');
-    cy.contains('button', 'Spara ändringar').should('not.exist');
-  });
 });

@@ -1,11 +1,10 @@
-import styles from './DeleteVenue.module.css';
 import axios from 'axios';
 import { API_URL } from '../../utils/constants';
 import { useVenueContext } from '../../context/VenueContext/useVenueContext';
 import { useAdminAuth } from '../../context/AdminContext/useAdminContext';
 import { Button } from 'react-bootstrap';
-import VenueCard from '../VenueCard/VenueCard';
 import type { Venue } from '../../types/Venue';
+import { Trash } from 'react-bootstrap-icons';
 
 export default function DeleteVenue({ venue }: { venue: Venue }) {
   const { token, setIsLoggedIn, setToken } = useAdminAuth();
@@ -57,16 +56,13 @@ export default function DeleteVenue({ venue }: { venue: Venue }) {
     }
   }
   return (
-    <div className={styles['delete-venue']}>
+    <div>
       {venue && (
-        <section className={styles['card-delete']}>
-          <VenueCard venue={venue} />
-          <Button
-            className={styles['delete-btn']}
-            onClick={handleDelete}>
-            Ta bort lokal
-          </Button>
-        </section>
+        <Button
+          variant={'outline-danger'}
+          onClick={handleDelete}>
+          <Trash /> Ta bort
+        </Button>
       )}
     </div>
   );
