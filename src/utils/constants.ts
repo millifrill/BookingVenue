@@ -6,7 +6,8 @@ export const END_BEFORE_START_MESSAGE = 'Sluttiden måste vara efter starttiden'
 export const PAST_MESSAGE = 'Du kan inte boka en tid som redan har passerat';
 export const NAME_MESSAGE = 'Ange för- och efternamn';
 export const FAILED_MESSAGE = 'Något gick fel, försök igen';
-export const ALREADY_BOOKED_MESSAGE = 'Lokalen är redan bokad under den tiden';
+export const ALREADY_BOOKED_MESSAGE =
+  'Lokalen är inte tillgänglig under den tiden';
 
 export const VENUE_NAME_MESSAGE = 'Ange namn';
 export const VENUE_CITY_MESSAGE = 'Välj en stad';
