@@ -141,8 +141,8 @@ export const getVenueById = async (
       description: result.description,
       space: result.space,
       capacity: result.capacity,
-      pricePerHour: result.pricePerHour,
-      imageURL: result.imageURL,
+      pricePerHour: result.priceperHour,
+      imageURL: result.imageUrl,
       amenities: amenities.rows,
     });
   } catch (err) {
