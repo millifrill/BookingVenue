@@ -88,6 +88,8 @@ export const getAvailableVenueIds = async (req: Request, res: Response) => {
 
   const sqlQuery = `SELECT venueId AS "venueId" FROM Venue
      WHERE venueId NOT IN ( SELECT venueId FROM Booking
+                            WHERE startTime < $1 AND endTime > $2)
+                            AND venueId NOT IN ( SELECT venueId FROM BlockedTime
                             WHERE startTime < $1 AND endTime > $2)`;
 
   try {
