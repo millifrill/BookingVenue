@@ -39,9 +39,12 @@ export default function AddBlockedTimeForm({ venueId }: { venueId: number }) {
     e.preventDefault();
     setReasonErrorMessage(null);
     setDateTimeErrorMessage(null);
+    setBlockedTimeAddedMessage(null);
     setAddError(null);
-    if (reason.trim() === '')
+    if (reason.trim() === '') {
       setReasonErrorMessage('Du behöver ange en anledning');
+      return;
+    }
     if (dateTime.date === '' || dateTime.from === '' || dateTime.to === '') {
       setDateTimeErrorMessage(SELECT_TIME_MESSAGE);
       return;
@@ -55,7 +58,6 @@ export default function AddBlockedTimeForm({ venueId }: { venueId: number }) {
           headers: { Authorization: `Bearer ${token}` },
         },
       );
-      // reloadVenues();
       setBlockedTimeAddedMessage('Blockeringen har lagts till');
     } catch (error) {
       if (
