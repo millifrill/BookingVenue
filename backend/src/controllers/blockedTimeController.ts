@@ -11,11 +11,6 @@ export const getBlockedTimesByVenueId = async (
     const result = await prisma.blockedTime.findMany({
       where: { venueId: Number(venueId) },
     });
-    if (result.length === 0) {
-      return res
-        .status(404)
-        .json({ error: 'Blocked times not found', success: false });
-    }
     return res.status(200).json(result);
   } catch (err) {
     console.error('Error fetching blocked times:', err);
