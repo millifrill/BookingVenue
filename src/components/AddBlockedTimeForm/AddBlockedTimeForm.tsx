@@ -17,17 +17,15 @@ import { useAdminAuth } from '../../context/AdminContext/useAdminContext';
 export default function AddBlockedTimeForm({ venueId }: { venueId: number }) {
   const [reason, setReason] = useState<string>('');
   const { token, setToken, setIsLoggedIn } = useAdminAuth();
-
   const [dateTime, setDateTime] = useState<DateTimeFilterValue>({
     date: '',
     from: '',
     to: '',
   });
-  console.log('dateTime', dateTime);
-  const [reasonErrorMessage, setReasonErorMessage] = useState<string | null>(
+  const [reasonErrorMessage, setReasonErrorMessage] = useState<string | null>(
     null,
   );
-  const [dateTimeErrorMessage, setdateTimeErrorMessage] = useState<
+  const [dateTimeErrorMessage, setDateTimeErrorMessage] = useState<
     string | null
   >(null);
   const [addError, setAddError] = useState<string | null>(null);
@@ -39,13 +37,13 @@ export default function AddBlockedTimeForm({ venueId }: { venueId: number }) {
 
   async function handleAddBlockedTime(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    setReasonErorMessage(null);
-    setdateTimeErrorMessage(null);
+    setReasonErrorMessage(null);
+    setDateTimeErrorMessage(null);
     setAddError(null);
     if (reason.trim() === '')
-      setReasonErorMessage('Du behöver ange en anledning');
+      setReasonErrorMessage('Du behöver ange en anledning');
     if (dateTime.date === '' || dateTime.from === '' || dateTime.to === '') {
-      setdateTimeErrorMessage(SELECT_TIME_MESSAGE);
+      setDateTimeErrorMessage(SELECT_TIME_MESSAGE);
       return;
     }
 
