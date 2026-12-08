@@ -56,8 +56,8 @@ describe('DeleteVenue', () => {
     mountDeleteVenue();
   });
 
-  it('shows delete button that can be clicked', () => {
-    cy.getByRole('button', { name: 'Ta bort' }).should('be.visible').click();
+  it('shows delete button', () => {
+    cy.getByRole('button', { name: 'Ta bort' }).should('be.visible');
   });
 
   it('removes and alerts about venue when button is clicked as active admin', () => {
@@ -71,7 +71,7 @@ describe('DeleteVenue', () => {
       expect(interception.request.headers['authorization']).to.equal(
         'Bearer test-token',
       );
-      cy.get('@setAlert').should('have.been.calledWith', {
+      cy.get('@setAlert').should('have.been.calledOnceWith', {
         variant: 'success',
         text: `Borttagning lyckades. ${venue.name} togs bort.`,
       });
@@ -87,10 +87,11 @@ describe('DeleteVenue', () => {
 
     clickDelete();
     cy.wait('@deleteVenue').then(() => {
-      cy.get('@setAlert').should('have.been.calledWith', {
+      cy.get('@setAlert').should('have.been.calledOnceWith', {
         variant: 'danger',
         text: `Borttagning misslyckades. ${venue.name} har aktiva bokningar.`,
       });
     });
+    cy.get('@setAllVenues').should('not.have.been.called');
   });
 });
