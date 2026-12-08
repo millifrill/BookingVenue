@@ -1,6 +1,30 @@
 import type { Request, Response } from 'express';
 import { prisma } from '../utils/prisma.ts';
 
+export const getBlockedTimesByVenueId = async (
+  req: Request<{ venueId: string }, { success?: boolean; error?: string }>,
+  res: Response,
+) => {
+  const { venueId } = req.params;
+
+  try {
+    const result = await prisma.blockedTime.findMany({
+      where: { venueId: Number(venueId) },
+    });
+    if (result.length === 0) {
+      return res
+        .status(404)
+        .json({ error: 'Blocked times not found', success: false });
+    }
+    return res.status(200).json(result);
+  } catch (err) {
+    console.error('Error fetching blocked times:', err);
+    return res
+      .status(500)
+      .json({ error: 'Failed to fetch blocked times', success: false });
+  }
+};
+
 export const createBlockedTime = async (req: Request, res: Response) => {
   const { venueId, reason, startTime, endTime } = req.body;
 
