@@ -4,7 +4,7 @@ import DateTimeFilter, {
   type DateTimeFilterValue,
 } from '../DateTimeFilter/DateTimeFilter';
 import filterStyles from '../FilterBar/FilterBar.module.css';
-import styles from '../AddBlockedTime/AddBlockedTimeForm.module.css';
+import styles from '../AddBlockedTimeForm/AddBlockedTimeForm.module.css';
 import {
   API_URL,
   FAILED_MESSAGE,
