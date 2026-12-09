@@ -1,15 +1,39 @@
+import axios from 'axios';
 import { Button, Modal } from 'react-bootstrap';
 import { CalendarX } from 'react-bootstrap-icons';
 import type { Venue } from '../../types/Venue';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import BlockedTimeList from '../BlockedTimeList/BlockedTimeList';
 import AddBlockedTimeForm from '../AddBlockedTimeForm/AddBlockedTimeForm';
+import { API_URL } from '../../utils/constants';
+import type { BlockedTime } from '../../types/BlockedTime';
+import { useAdminAuth } from '../../context/AdminContext/useAdminContext';
 
 export default function BlockedTimes({ venue }: { venue: Venue }) {
   const [showModal, setShowModal] = useState(false);
+  const [allBlockings, setAllBlockings] = useState<BlockedTime[]>([]);
+  const { token } = useAdminAuth();
+  // const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   function handleClose() {
     setShowModal(false);
   }
+
+  useEffect(() => {
+    async function getBlockedTimes() {
+      try {
+        const res = await axios.get<BlockedTime[]>(
+          `${API_URL}/blocked-time/venue/${venue.venueId}`,
+          { headers: { Authorization: `Bearer ${token}` } },
+        );
+        setAllBlockings(res.data);
+      } catch (error) {
+        console.error('Failed to fetch Venues', error);
+        // setErrorMsg('Misslyckades med att ladda blockeringarna');
+      }
+    }
+    getBlockedTimes();
+  }, [venue.venueId, token]);
 
   return (
     <>
@@ -30,6 +54,7 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
           <Modal.Title>Blockeringar</Modal.Title>
         </Modal.Header>
         <Modal.Body>
+          <BlockedTimeList allBlockings={allBlockings} />
           <AddBlockedTimeForm venueId={venue.venueId} />
         </Modal.Body>
       </Modal>
