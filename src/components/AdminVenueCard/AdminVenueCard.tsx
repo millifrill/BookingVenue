@@ -3,6 +3,7 @@ import styles from './AdminVenueCard.module.css';
 import DeleteVenue from '../DeleteVenue/DeleteVenue';
 import { GeoAlt } from 'react-bootstrap-icons';
 import BlockedTimes from '../BlockedTimes/BlockedTimes';
+import EditVenueButton from '../EditVenueButton/EditVenueButton';
 
 export default function AdminVenueCard({ venue }: { venue: Venue }) {
   return (
@@ -19,6 +20,7 @@ export default function AdminVenueCard({ venue }: { venue: Venue }) {
         </span>
       </section>
       <section className={styles['admin-buttons']}>
+        <EditVenueButton venue={venue} />
         <BlockedTimes venue={venue} />
         <DeleteVenue venue={venue} />
       </section>

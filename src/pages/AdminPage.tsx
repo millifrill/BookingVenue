@@ -2,7 +2,6 @@ import { Button, Alert } from 'react-bootstrap';
 import { Navigate } from 'react-router-dom';
 import { useAdminAuth } from '../context/AdminContext/useAdminContext';
 import AddVenue from '../components/AddVenue/AddVenue';
-import AdminVenueList from '../components/AdminVenueList/AdminVenueList';
 import DeleteVenue from '../components/DeleteVenue/DeleteVenue';
 import { useVenueContext } from '../context/VenueContext/useVenueContext';
 import { useState } from 'react';
@@ -52,7 +51,6 @@ export default function AdminPage() {
           />
         ))}
       </section>
-      <AdminVenueList />
     </>
   );
 }
