@@ -16,7 +16,7 @@ export default function AdminVenueCard({ venue }: { venue: Venue }) {
         <div className={styles['admin-text']}>
           <h3>{venue.name}</h3>
           <div>
-            <GeoAlt /> {venue.cityName}
+            <GeoAlt /> {venue.street}, {venue.postalNumber} {venue.cityName}
           </div>
         </div>
       </section>
