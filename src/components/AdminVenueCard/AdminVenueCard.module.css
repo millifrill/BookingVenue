@@ -1,7 +1,7 @@
 .admin-card {
   display: flex;
   flex-direction: row;
-  max-width: 90%;
+  width: 90%;
   margin: 1rem 0;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -11,20 +11,52 @@
 }
 
 .admin-image {
-  width: 25%;
+  width: 200px;
+  height: 140px;
+  object-fit: cover;
 }
 
 .admin-image-info {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 2rem;
+  flex: 1 1 auto;
 }
 
 .admin-buttons {
   display: flex;
-  flex-direction: row;
   gap: 1rem;
   align-items: center;
-  margin-right: 1rem;
+  flex-shrink: 0;
+  margin-right: var(--space-3);
+}
+
+.admin-text {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+.admin-text h3 {
+  margin: 0;
+}
+
+@media (width <= 992px) {
+  .admin-image {
+    width: 180px;
+    height: 200px;
+  }
+
+  .admin-address {
+    display: none;
+  }
+
+  .admin-buttons {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
 }
