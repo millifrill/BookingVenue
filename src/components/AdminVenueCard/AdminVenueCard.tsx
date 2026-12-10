@@ -14,14 +14,16 @@ export default function AdminVenueCard({ venue }: { venue: Venue }) {
           src={venue.imageURL}
           alt={venue.name}
         />
-        <span>
+        <div className={styles['admin-text']}>
           <h3>{venue.name}</h3>
-          <GeoAlt /> {venue.street}, {venue.postalNumber} {venue.cityName}
-        </span>
+          <div>
+            <GeoAlt /> {venue.street}, {venue.postalNumber} {venue.cityName}
+          </div>
+        </div>
       </section>
       <section className={styles['admin-buttons']}>
-        <EditVenueButton venue={venue} />
         <BlockedTimes venue={venue} />
+        <EditVenueButton venue={venue} />
         <DeleteVenue venue={venue} />
       </section>
     </article>
