@@ -1,19 +1,26 @@
 import axios from 'axios';
 import { Button, Modal } from 'react-bootstrap';
-import { CalendarX } from 'react-bootstrap-icons';
+import { CalendarX, PlusLg } from 'react-bootstrap-icons';
 import type { Venue } from '../../types/Venue';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import BlockedTimeList from '../BlockedTimeList/BlockedTimeList';
 import AddBlockedTimeForm from '../AddBlockedTimeForm/AddBlockedTimeForm';
 import { API_URL } from '../../utils/constants';
 import type { BlockedTime } from '../../types/BlockedTime';
 import { useAdminAuth } from '../../context/AdminContext/useAdminContext';
+import styles from '../AddBlockedTimeForm/AddBlockedTimeForm.module.css';
 
 export default function BlockedTimes({ venue }: { venue: Venue }) {
   const [showModal, setShowModal] = useState(false);
   const [allBlockings, setAllBlockings] = useState<BlockedTime[]>([]);
   const { token } = useAdminAuth();
-  // const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [showAddBlockingForm, setShowAddBlockingForm] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [reloadCount, setReloadCount] = useState(0);
+  const reloadBlockings = useCallback(
+    () => setReloadCount((count) => count + 1),
+    [],
+  );
 
   function handleClose() {
     setShowModal(false);
@@ -21,6 +28,8 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
 
   useEffect(() => {
     async function getBlockedTimes() {
+      setErrorMsg(null);
+
       try {
         const res = await axios.get<BlockedTime[]>(
           `${API_URL}/blocked-time/venue/${venue.venueId}`,
@@ -28,12 +37,12 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
         );
         setAllBlockings(res.data);
       } catch (error) {
-        console.error('Failed to fetch Venues', error);
-        // setErrorMsg('Misslyckades med att ladda blockeringarna');
+        console.error('Failed to fetch blockings', error);
+        setErrorMsg('Misslyckades med att ladda blockeringarna');
       }
     }
     getBlockedTimes();
-  }, [venue.venueId, token]);
+  }, [venue.venueId, token, reloadCount]);
 
   return (
     <>
@@ -54,8 +63,29 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
           <Modal.Title>Blockeringar</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <BlockedTimeList allBlockings={allBlockings} />
-          <AddBlockedTimeForm venueId={venue.venueId} />
+          {showAddBlockingForm === true ? (
+            <AddBlockedTimeForm
+              venueId={venue.venueId}
+              setShowAddBlockingForm={setShowAddBlockingForm}
+              reloadBlockings={reloadBlockings}
+            />
+          ) : (
+            <>
+              <Button
+                onClick={() => setShowAddBlockingForm(true)}
+                variant='outline-primary'
+                className='btn btn-outline'>
+                <PlusLg /> Lägg till blockering
+              </Button>
+              {errorMsg && (
+                <p className={styles['success-message']}>{errorMsg}</p>
+              )}
+              <BlockedTimeList
+                allBlockings={allBlockings}
+                venue={venue}
+              />
+            </>
+          )}
         </Modal.Body>
       </Modal>
     </>

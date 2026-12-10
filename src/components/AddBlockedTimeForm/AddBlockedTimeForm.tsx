@@ -14,9 +14,17 @@ import {
 import axios from 'axios';
 import { useAdminAuth } from '../../context/AdminContext/useAdminContext';
 
-export default function AddBlockedTimeForm({ venueId }: { venueId: number }) {
+export default function AddBlockedTimeForm({
+  venueId,
+  setShowAddBlockingForm,
+  reloadBlockings,
+}: {
+  venueId: number;
+  setShowAddBlockingForm: (value: boolean) => void;
+  reloadBlockings: () => void;
+}) {
   const [reason, setReason] = useState<string>('');
-  const { token, setToken, setIsLoggedIn } = useAdminAuth();
+  const { token } = useAdminAuth();
   const [dateTime, setDateTime] = useState<DateTimeFilterValue>({
     date: '',
     from: '',
@@ -29,9 +37,9 @@ export default function AddBlockedTimeForm({ venueId }: { venueId: number }) {
     string | null
   >(null);
   const [addError, setAddError] = useState<string | null>(null);
-  const [blockedTimeAddedMessage, setBlockedTimeAddedMessage] = useState<
-    string | null
-  >(null);
+  // const [blockedTimeAddedMessage, setBlockedTimeAddedMessage] = useState<
+  //   string | null
+  // >(null);
   const startTime = `${dateTime.date}T${dateTime.from}:00`;
   const endTime = `${dateTime.date}T${dateTime.to}:00`;
 
@@ -39,7 +47,7 @@ export default function AddBlockedTimeForm({ venueId }: { venueId: number }) {
     e.preventDefault();
     setReasonErrorMessage(null);
     setDateTimeErrorMessage(null);
-    setBlockedTimeAddedMessage(null);
+    // setBlockedTimeAddedMessage(null);
     setAddError(null);
     if (reason.trim() === '') {
       setReasonErrorMessage('Du behöver ange en anledning');
@@ -58,14 +66,14 @@ export default function AddBlockedTimeForm({ venueId }: { venueId: number }) {
           headers: { Authorization: `Bearer ${token}` },
         },
       );
-      setBlockedTimeAddedMessage('Blockeringen har lagts till');
+      // setBlockedTimeAddedMessage('Blockeringen har lagts till');
+      setShowAddBlockingForm(false);
+      reloadBlockings();
     } catch (error) {
       if (
         axios.isAxiosError(error) &&
         (error.response?.status === 401 || error.response?.status === 403)
       ) {
-        setToken(null);
-        setIsLoggedIn(false);
         setAddError(LOGGED_OUT_MESSAGE);
         return;
       }
@@ -99,9 +107,9 @@ export default function AddBlockedTimeForm({ venueId }: { venueId: number }) {
         <p className={styles['error-message']}>{dateTimeErrorMessage}</p>
       )}
       {addError && <p className={styles['error-message']}>{addError}</p>}
-      {blockedTimeAddedMessage && (
+      {/* {blockedTimeAddedMessage && (
         <p className={styles['success-message']}>{blockedTimeAddedMessage}</p>
-      )}
+      )} */}
       <Button
         className={styles['full-width']}
         type='submit'
