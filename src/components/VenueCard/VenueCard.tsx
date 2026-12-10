@@ -6,7 +6,6 @@ import { GeoAlt, HouseDoor, People, Tag } from 'react-bootstrap-icons';
 import { imageSrc } from '../../utils/imageSrc';
 
 function VenueCard({ venue }: { venue: Venue }) {
-
   return (
     <Card
       className={styles['venue-card']}

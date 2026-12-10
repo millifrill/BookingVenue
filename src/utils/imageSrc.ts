@@ -1,4 +1,14 @@
-export function imageSrc(url: string, size: 'large2x' | 'large' | 'medium' | 'small' | 'portrait' | 'landscape' | 'tiny') {
+export function imageSrc(
+  url: string,
+  size:
+    | 'large2x'
+    | 'large'
+    | 'medium'
+    | 'small'
+    | 'portrait'
+    | 'landscape'
+    | 'tiny',
+) {
   if (!url.includes('images.pexels.com')) return url;
 
   switch (size) {

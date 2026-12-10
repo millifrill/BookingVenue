@@ -8,7 +8,6 @@ import { LazyLoadImage } from 'react-lazy-load-image-component';
 import { imageSrc } from '../../utils/imageSrc';
 
 export default function AdminVenueCard({ venue }: { venue: Venue }) {
-
   return (
     <article className={styles['admin-card']}>
       <section className={styles['admin-image-info']}>
