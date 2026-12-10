@@ -21,8 +21,8 @@ model Booking {
   venueId   Int      @map("venueid")
   firstName String   @map("firstname") @db.VarChar(50)
   lastName  String   @map("lastname") @db.VarChar(50)
-  startTime DateTime @map("starttime") @db.Timestamp(6)
-  endTime   DateTime @map("endtime") @db.Timestamp(6)
+  startTime DateTime @map("starttime") @db.Timestamptz(6)
+  endTime   DateTime @map("endtime") @db.Timestamptz(6)
   venue     Venue    @relation(fields: [venueId], references: [venueId], onDelete: NoAction, onUpdate: NoAction)
 
   @@map("booking")
@@ -71,8 +71,8 @@ model BlockedTime {
   blockedTimeId Int      @id @default(autoincrement()) @map("blockedtimeid")
   venueId       Int      @map("venueid")
   reason        String   @db.VarChar(255)
-  startTime     DateTime @map("starttime") @db.Timestamp(6)
-  endTime       DateTime @map("endtime") @db.Timestamp(6)
+  startTime     DateTime @map("starttime") @db.Timestamptz(6)
+  endTime       DateTime @map("endtime") @db.Timestamptz(6)
   venue         Venue    @relation(fields: [venueId], references: [venueId], onDelete: NoAction, onUpdate: NoAction)
 
   @@map("blockedtime")
