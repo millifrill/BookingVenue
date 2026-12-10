@@ -1,42 +1,45 @@
 import { Route, Routes, Navigate } from 'react-router-dom';
-import VenueDetailPage from './pages/VenuePage';
-import NotFoundPage from './pages/NotFoundPage';
 import Footer from './components/Footer/Footer';
 import Header from './components/Header/Header';
-import HomePage from './pages/HomePage';
-import FindBookingPage from './pages/FindBookingPage';
-import AdminLoginPage from './pages/AdminLoginPage';
-import AdminPage from './pages/AdminPage';
+import { lazy, Suspense } from 'react';
+
+const HOMEPAGE = lazy(() => import('./pages/HomePage'));
+const VENUEPAGE = lazy(() => import('./pages/VenuePage'));
+const FINDBOOKINGPAGE = lazy(() => import('./pages/FindBookingPage'));
+const ADMINPAGE = lazy(() => import('./pages/AdminPage'));
+const ADMINLOGINPAGE = lazy(() => import('./pages/AdminLoginPage'));
+const NOTFOUNDPAGE = lazy(() => import('./pages/NotFoundPage'));
 
 function App() {
   return (
     <div className='app'>
       <Header />
       <main className='app-main'>
+        <Suspense fallback={<>Laddar...</>}>
         <Routes>
           <Route
             path='/'
-            element={<HomePage />}
+            element={<HOMEPAGE />}
           />
           <Route
             path='/venue/:id'
-            element={<VenueDetailPage />}
+            element={<VENUEPAGE />}
           />
           <Route
             path='/hitta-bokning'
-            element={<FindBookingPage />}
+            element={<FINDBOOKINGPAGE />}
           />
           <Route
             path='/admin'
-            element={<AdminPage />}
+            element={<ADMINPAGE />}
           />
           <Route
             path='/admin/login'
-            element={<AdminLoginPage />}
+            element={<ADMINLOGINPAGE />}
           />
           <Route
             path='/404'
-            element={<NotFoundPage />}
+            element={<NOTFOUNDPAGE />}
           />
           <Route
             path='*'
@@ -48,6 +51,7 @@ function App() {
             }
           />
         </Routes>
+        </Suspense>
       </main>
       <Footer />
     </div>
