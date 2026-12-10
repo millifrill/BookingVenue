@@ -2,17 +2,13 @@ import { Button, Alert } from 'react-bootstrap';
 import { Navigate } from 'react-router-dom';
 import { useAdminAuth } from '../context/AdminContext/useAdminContext';
 import AddVenue from '../components/AddVenue/AddVenue';
-import DeleteVenue from '../components/DeleteVenue/DeleteVenue';
 import { useVenueContext } from '../context/VenueContext/useVenueContext';
-import { useState } from 'react';
 import styles from './AdminPage.module.css';
 import AdminVenueCard from '../components/AdminVenueCard/AdminVenueCard';
 
 export default function AdminPage() {
   const { isLoggedIn, setIsLoggedIn, setToken } = useAdminAuth();
   const { allVenues, alert } = useVenueContext();
-  const [venueId] = useState('');
-  const venue = allVenues.find((v) => String(v.venueId) === venueId);
 
   function logOut() {
     setIsLoggedIn(false);
@@ -43,7 +39,6 @@ export default function AdminPage() {
         <AddVenue />
       </section>
       <section className={styles['handle-venue']}>
-        {venue && <DeleteVenue venue={venue} />}
         {allVenues.map((v) => (
           <AdminVenueCard
             key={v.venueId}

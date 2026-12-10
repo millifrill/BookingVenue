@@ -15,7 +15,7 @@ export default function EditVenueButton({ venue }: { venue: Venue }) {
     <>
       <Button
         aria-label={`Ändra ${venue.name}`}
-        variant='outline-primary'
+        variant='outline'
         onClick={() => setShowModal(true)}>
         <Pencil /> Ändra
       </Button>
