@@ -29,7 +29,7 @@
   gap: 1rem;
   align-items: center;
   flex-shrink: 0;
-  margin-right: var(--space-3);
+  margin: var(--space-3);
 }
 
 .admin-text {
@@ -44,12 +44,6 @@
   margin: 0;
 }
 
-@media (width <= 576px) {
-  .admin-image {
-    display: none;
-  }
-}
-
 @media (width <= 992px) {
   .admin-image {
     width: 180px;
@@ -61,5 +55,25 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+  }
+
+  .admin-buttons button {
+    width: 165px;
+  }
+}
+
+@media (width <= 768px) {
+  .admin-card {
+    flex-direction: column;
+    width: 90%;
+  }
+
+  .admin-image {
+    display: none;
+  }
+
+  .admin-buttons > *,
+  .admin-buttons button {
+    width: 100%;
   }
 }
