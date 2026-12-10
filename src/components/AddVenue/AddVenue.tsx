@@ -10,7 +10,6 @@ import {
   LOGGED_OUT_MESSAGE,
   VENUE_ADDED_MESSAGE,
 } from '../../utils/constants';
-import bookingStyles from '../Booking/Booking.module.css';
 import styles from './AddVenue.module.css';
 
 export default function AddVenue() {
@@ -52,7 +51,7 @@ export default function AddVenue() {
       {message && <p role='status'>{message}</p>}
       {addError && (
         <p
-          className={bookingStyles['error']}
+          className='error-message'
           role='alert'>
           {addError}
         </p>

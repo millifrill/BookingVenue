@@ -3,7 +3,6 @@ import { Button, Form } from 'react-bootstrap';
 import DateTimeFilter, {
   type DateTimeFilterValue,
 } from '../DateTimeFilter/DateTimeFilter';
-import filterStyles from '../FilterBar/FilterBar.module.css';
 import styles from '../AddBlockedTimeForm/AddBlockedTimeForm.module.css';
 import {
   API_URL,
@@ -77,13 +76,13 @@ export default function AddBlockedTimeForm({ venueId }: { venueId: number }) {
     <Form
       className={styles['form']}
       onSubmit={handleAddBlockedTime}>
-      <Form.Group className={filterStyles['field']}>
-        <Form.Label className={filterStyles['label']}>Anledning</Form.Label>
+      <Form.Group className='form-field'>
+        <Form.Label className='form-field-label'>Anledning</Form.Label>
         <Form.Control
           as='textarea'
           rows={3}
           maxLength={255}
-          className={filterStyles['control']}
+          className='form-field-control'
           value={reason}
           onChange={(e) => setReason(e.target.value)}
         />
@@ -93,17 +92,17 @@ export default function AddBlockedTimeForm({ venueId }: { venueId: number }) {
         onChange={setDateTime}
       />
       {reasonErrorMessage && (
-        <p className={styles['error-message']}>{reasonErrorMessage}</p>
+        <p className='error-message'>{reasonErrorMessage}</p>
       )}
       {dateTimeErrorMessage && (
-        <p className={styles['error-message']}>{dateTimeErrorMessage}</p>
+        <p className='error-message'>{dateTimeErrorMessage}</p>
       )}
-      {addError && <p className={styles['error-message']}>{addError}</p>}
+      {addError && <p className='error-message'>{addError}</p>}
       {blockedTimeAddedMessage && (
         <p className={styles['success-message']}>{blockedTimeAddedMessage}</p>
       )}
       <Button
-        className={styles['full-width']}
+        className='w-100'
         type='submit'
         variant='primary'>
         Bekräfta blockering

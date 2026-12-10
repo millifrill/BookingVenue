@@ -6,7 +6,3 @@
   max-width: 300px;
   margin: 0 auto;
 }
-
-.fail-message {
-  color: var(--color-danger);
-}

@@ -42,12 +42,12 @@ export default function DateTimeFilter({
         Datum och tid
       </Form.Label>
       <Form.Group
-        className={styles['field']}
+        className='form-field'
         controlId='filterDate'>
-        <Form.Label className={styles['label']}>Datum</Form.Label>
+        <Form.Label className='form-field-label'>Datum</Form.Label>
         <Form.Control
           data-cy='filter-date'
-          className={styles['control']}
+          className='form-field-control'
           type='date'
           min={todayIso()}
           value={value.date}
@@ -56,11 +56,11 @@ export default function DateTimeFilter({
       </Form.Group>
       <div className={styles['group']}>
         <Form.Group
-          className={styles['field']}
+          className='form-field'
           controlId='filterTimeFrom'>
-          <Form.Label className={styles['label']}>Från</Form.Label>
+          <Form.Label className='form-field-label'>Från</Form.Label>
           <Form.Select
-            className={styles['select']}
+            className={`form-field-control ${styles['select']}`}
             value={value.from}
             onChange={handleFromChange}
             disabled={!value.date}>
@@ -76,11 +76,11 @@ export default function DateTimeFilter({
           </Form.Select>
         </Form.Group>
         <Form.Group
-          className={styles['field']}
+          className='form-field'
           controlId='filterTimeTo'>
-          <Form.Label className={styles['label']}>Till</Form.Label>
+          <Form.Label className='form-field-label'>Till</Form.Label>
           <Form.Select
-            className={styles['select']}
+            className={`form-field-control ${styles['select']}`}
             value={value.to}
             onChange={handleToChange}
             disabled={!value.date}>
