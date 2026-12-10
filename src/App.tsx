@@ -16,41 +16,41 @@ function App() {
       <Header />
       <main className='app-main'>
         <Suspense fallback={<>Laddar...</>}>
-        <Routes>
-          <Route
-            path='/'
-            element={<HOMEPAGE />}
-          />
-          <Route
-            path='/venue/:id'
-            element={<VENUEPAGE />}
-          />
-          <Route
-            path='/hitta-bokning'
-            element={<FINDBOOKINGPAGE />}
-          />
-          <Route
-            path='/admin'
-            element={<ADMINPAGE />}
-          />
-          <Route
-            path='/admin/login'
-            element={<ADMINLOGINPAGE />}
-          />
-          <Route
-            path='/404'
-            element={<NOTFOUNDPAGE />}
-          />
-          <Route
-            path='*'
-            element={
-              <Navigate
-                to='/404'
-                replace
-              />
-            }
-          />
-        </Routes>
+          <Routes>
+            <Route
+              path='/'
+              element={<HOMEPAGE />}
+            />
+            <Route
+              path='/venue/:id'
+              element={<VENUEPAGE />}
+            />
+            <Route
+              path='/hitta-bokning'
+              element={<FINDBOOKINGPAGE />}
+            />
+            <Route
+              path='/admin'
+              element={<ADMINPAGE />}
+            />
+            <Route
+              path='/admin/login'
+              element={<ADMINLOGINPAGE />}
+            />
+            <Route
+              path='/404'
+              element={<NOTFOUNDPAGE />}
+            />
+            <Route
+              path='*'
+              element={
+                <Navigate
+                  to='/404'
+                  replace
+                />
+              }
+            />
+          </Routes>
         </Suspense>
       </main>
       <Footer />
