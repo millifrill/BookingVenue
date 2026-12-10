@@ -4,15 +4,6 @@
   gap: var(--space-4);
 }
 
-.full-width {
-  width: 100%;
-}
-
-.error-message {
-  margin: 0;
-  color: var(--color-danger);
-}
-
 .success-message {
   margin: 0;
   color: var(--color-primary);

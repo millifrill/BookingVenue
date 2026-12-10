@@ -87,13 +87,13 @@ export default function UpdateBookingForm({
       {timeError && (
         <p
           data-cy='time-error'
-          className={styles['error']}
+          className='error-message'
           role='alert'>
           {timeError}
         </p>
       )}
       <Button
-        className={styles['full-width']}
+        className='w-100'
         variant='primary'
         onClick={handleSave}>
         Spara

@@ -130,13 +130,13 @@ export default function Booking({ venue }: { venue: Venue }) {
       </div>
       {timeError && (
         <p
-          className={styles['error']}
+          className='error-message'
           role='alert'>
           {timeError}
         </p>
       )}
       <Button
-        className={styles['full-width']}
+        className='w-100'
         variant='primary'
         onClick={handleBook}>
         Boka
@@ -211,13 +211,13 @@ export default function Booking({ venue }: { venue: Venue }) {
               </Form.Group>
               {nameError && (
                 <p
-                  className={styles['error']}
+                  className='error-message'
                   role='alert'>
                   {nameError}
                 </p>
               )}
               <Button
-                className={styles['full-width']}
+                className='w-100'
                 type='submit'
                 variant='primary'>
                 Bekräfta bokning
