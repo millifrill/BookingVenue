@@ -22,8 +22,8 @@ export default function AdminVenueCard({ venue }: { venue: Venue }) {
         </div>
       </section>
       <section className={styles['admin-buttons']}>
-        <EditVenueButton venue={venue} />
         <BlockedTimes venue={venue} />
+        <EditVenueButton venue={venue} />
         <DeleteVenue venue={venue} />
       </section>
     </article>
