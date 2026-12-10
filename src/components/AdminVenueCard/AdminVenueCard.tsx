@@ -14,7 +14,7 @@ export default function AdminVenueCard({ venue }: { venue: Venue }) {
       <section className={styles['admin-image-info']}>
         <LazyLoadImage
           className={styles['admin-image']}
-          src={imageSrc(venue.imageURL, 'tiny')}
+          src={imageSrc(venue.imageURL, 'medium')}
           alt={venue.name}
         />
         <div className={styles['admin-text']}>
