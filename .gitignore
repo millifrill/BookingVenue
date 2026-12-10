@@ -30,3 +30,6 @@ cypress/screenshots
 cypress/videos
 coverage
 .nyc_output
+
+# Databasdata från Docker Compose
+pgdata
