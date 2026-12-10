@@ -24,6 +24,7 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
 
   function handleClose() {
     setShowModal(false);
+    setShowAddBlockingForm(false);
   }
 
   useEffect(() => {
