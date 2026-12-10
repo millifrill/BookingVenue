@@ -49,14 +49,16 @@
     height: 200px;
   }
 
-  .admin-address {
-    display: none;
-  }
-
   .admin-buttons {
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+  }
+}
+
+@media (width <= 576px) {
+  .admin-image {
+    display: none;
   }
 }
