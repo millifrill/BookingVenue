@@ -3,16 +3,17 @@ import styles from './VenueCard.module.css';
 import type { Venue } from '../../types/Venue';
 import { Link } from 'react-router-dom';
 import { GeoAlt, HouseDoor, People, Tag } from 'react-bootstrap-icons';
-import { LazyLoadImage } from 'react-lazy-load-image-component';
+import { imageSrc } from '../../utils/imageSrc';
 
 function VenueCard({ venue }: { venue: Venue }) {
+
   return (
     <Card
       className={styles['venue-card']}
       data-cy='venue-card'>
-      <LazyLoadImage
+      <Card.Img
         className={styles['venue-img']}
-        src={venue.imageURL}
+        src={imageSrc(venue.imageURL, 'medium')}
         alt={venue.name}
       />
       <Card.Body>
