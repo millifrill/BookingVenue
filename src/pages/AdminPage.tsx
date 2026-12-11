@@ -61,7 +61,7 @@ export default function AdminPage() {
           show={showModal}
           onHide={handleClose}>
           <Modal.Header closeButton>
-            <Modal.Title>Blockeringar</Modal.Title>
+            <Modal.Title>Lägg till lokal</Modal.Title>
           </Modal.Header>
           <Modal.Body>
             <AddVenue />
