@@ -47,6 +47,9 @@ CREATE TABLE Booking (
 	CHECK (endTime > startTime)
 );
 
+-- Gör kontrollen av krockande bokningar snabbare
+CREATE INDEX idx_booking_venue_end ON Booking (venueId, endTime);
+
 CREATE TABLE Amenity (
 	amenityId INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	name VARCHAR(50) NOT NULL UNIQUE
