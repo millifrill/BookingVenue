@@ -10,7 +10,6 @@ import {
   LOGGED_OUT_MESSAGE,
   VENUE_ADDED_MESSAGE,
 } from '../../utils/constants';
-import styles from './AddVenue.module.css';
 
 export default function AddVenue() {
   const { allVenues, reloadVenues } = useVenueContext();
@@ -43,7 +42,7 @@ export default function AddVenue() {
   }
 
   return (
-    <section className={styles['add-venue']}>
+    <section>
       <AddVenueForm
         cities={getCities(allVenues)}
         onAdd={handleAdd}
