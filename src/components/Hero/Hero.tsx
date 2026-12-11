@@ -9,7 +9,7 @@ export default function Hero() {
           Hitta lokalen som <em className={styles['accent']}>passar dig</em>
         </h1>
         <p className={styles['lead']}>
-          Handplockade rum i sju städer. Boka per timme eller hela dagen – på
+          Handplockade lokaler i sju städer. Boka per timme – på
           under en minut.
         </p>
       </div>
