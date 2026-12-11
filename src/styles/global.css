@@ -50,3 +50,60 @@ p {
   --bs-btn-disabled-bg: var(--color-accent-soft);
   --bs-btn-disabled-border-color: var(--color-accent-soft);
 }
+
+/* Formulär: gemensam stil för fält, etiketter och felmeddelanden */
+.form-field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field-label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.form-field-control {
+  padding: var(--field-padding, 12px 17px);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 2px 6px 0 var(--color-shadow);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 24px;
+  color: var(--color-ink);
+}
+
+.form-field-control::placeholder {
+  color: var(--color-ink-subtle);
+}
+
+.form-field-control[type='number'] {
+  appearance: textfield;
+}
+
+.form-field-control[type='number']::-webkit-inner-spin-button,
+.form-field-control[type='number']::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.form-field-control:focus-within {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  box-shadow: 0 2px 6px 0 var(--color-shadow);
+}
+
+.error-message {
+  margin: 0;
+  color: var(--color-danger);
+}

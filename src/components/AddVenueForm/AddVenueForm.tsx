@@ -91,7 +91,6 @@ export default function AddVenueForm({
 
   return (
     <Form
-      className={styles['booking']}
       onSubmit={handleSubmit}
       noValidate>
       <Form.Group
@@ -106,7 +105,7 @@ export default function AddVenueForm({
         />
         {errors.name && (
           <p
-            className={styles['error']}
+            className='error-message'
             role='alert'>
             {errors.name}
           </p>
@@ -131,7 +130,7 @@ export default function AddVenueForm({
         </Form.Select>
         {errors.cityId && (
           <p
-            className={styles['error']}
+            className='error-message'
             role='alert'>
             {errors.cityId}
           </p>
@@ -149,7 +148,7 @@ export default function AddVenueForm({
         />
         {errors.street && (
           <p
-            className={styles['error']}
+            className='error-message'
             role='alert'>
             {errors.street}
           </p>
@@ -167,7 +166,7 @@ export default function AddVenueForm({
         />
         {errors.postalNumber && (
           <p
-            className={styles['error']}
+            className='error-message'
             role='alert'>
             {errors.postalNumber}
           </p>
@@ -187,7 +186,7 @@ export default function AddVenueForm({
         />
         {errors.space && (
           <p
-            className={styles['error']}
+            className='error-message'
             role='alert'>
             {errors.space}
           </p>
@@ -207,7 +206,7 @@ export default function AddVenueForm({
         />
         {errors.capacity && (
           <p
-            className={styles['error']}
+            className='error-message'
             role='alert'>
             {errors.capacity}
           </p>
@@ -227,7 +226,7 @@ export default function AddVenueForm({
         />
         {errors.pricePerHour && (
           <p
-            className={styles['error']}
+            className='error-message'
             role='alert'>
             {errors.pricePerHour}
           </p>
@@ -256,7 +255,7 @@ export default function AddVenueForm({
         />
       </Form.Group>
       <Button
-        className={styles['full-width']}
+        className='w-100 mt-4'
         variant='primary'
         type='submit'>
         {submitLabel}

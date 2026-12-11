@@ -30,22 +30,28 @@ CREATE TABLE BlockedTime (
 	blockedTimeId INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	venueId INT NOT NULL,
 	reason VARCHAR(255) NOT NULL,
-	startTime TIMESTAMP NOT NULL,
-	endTime TIMESTAMP NOT NULL,
+	startTime TIMESTAMPTZ NOT NULL,
+	endTime TIMESTAMPTZ NOT NULL,
 	FOREIGN KEY (venueId) REFERENCES Venue(venueId),
 	CHECK (endTime > startTime)
 );
+
+-- Gör kontrollen av krockande blockeringar snabbare
+CREATE INDEX idx_blockedtime_venue_end ON BlockedTime (venueId, endTime);
 
 CREATE TABLE Booking (
 	bookingId CHAR(8) PRIMARY KEY,
 	venueId INT NOT NULL,
 	firstName VARCHAR(50) NOT NULL,
 	lastName VARCHAR(50) NOT NULL,
-	startTime TIMESTAMP NOT NULL,
-	endTime TIMESTAMP NOT NULL,
+	startTime TIMESTAMPTZ NOT NULL,
+	endTime TIMESTAMPTZ NOT NULL,
 	FOREIGN KEY (venueId) REFERENCES Venue(venueId),
 	CHECK (endTime > startTime)
 );
+
+-- Gör kontrollen av krockande bokningar snabbare
+CREATE INDEX idx_booking_venue_end ON Booking (venueId, endTime);
 
 CREATE TABLE Amenity (
 	amenityId INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

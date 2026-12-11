@@ -4,3 +4,8 @@
   gap: var(--space-3);
   align-items: center;
 }
+
+.add-venue-btn {
+  width: 100%;
+  max-width: 500px;
+}

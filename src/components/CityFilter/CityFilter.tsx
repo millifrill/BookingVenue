@@ -17,11 +17,11 @@ export default function CityFilter({
 }: CityFilterProps) {
   return (
     <Form.Group
-      className={styles['field']}
+      className='form-field'
       controlId='cityFilter'>
-      <Form.Label className={styles['label']}>Stad</Form.Label>
+      <Form.Label className='form-field-label'>Stad</Form.Label>
       <Form.Select
-        className={styles['select']}
+        className={`form-field-control ${styles['select']}`}
         value={value ?? ALL_CITIES}
         onChange={(e) =>
           onChange(

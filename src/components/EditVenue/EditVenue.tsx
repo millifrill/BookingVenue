@@ -11,7 +11,6 @@ import {
   VENUE_UPDATED_MESSAGE,
 } from '../../utils/constants';
 import type { Venue } from '../../types/Venue';
-import bookingStyles from '../Booking/Booking.module.css';
 import styles from './EditVenue.module.css';
 
 export type EditVenueProps = {
@@ -72,7 +71,7 @@ export default function EditVenue({ venue }: EditVenueProps) {
       {message && <p role='status'>{message}</p>}
       {saveError && (
         <p
-          className={bookingStyles['error']}
+          className='error-message'
           role='alert'>
           {saveError}
         </p>

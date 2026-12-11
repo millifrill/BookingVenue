@@ -14,13 +14,13 @@ export default function AreaFilter({ value, onChange }: AreaFilterProps) {
 
   return (
     <Form.Group
-      className={styles['field']}
+      className='form-field'
       controlId='areaFilter'>
-      <Form.Label className={styles['label']}>
+      <Form.Label className='form-field-label'>
         Yta <span className={styles['unit']}>(m²)</span>
       </Form.Label>
       <Form.Control
-        className={styles['control']}
+        className='form-field-control'
         type='number'
         value={value ?? NO_AREA}
         isInvalid={isInvalid}

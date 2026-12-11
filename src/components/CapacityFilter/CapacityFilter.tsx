@@ -37,10 +37,10 @@ export default function CapacityFilter({
 
   return (
     <Form.Group
-      className={styles['field']}
+      className='form-field'
       controlId='capacityFilter'>
-      <Form.Label className={styles['label']}>Antal personer</Form.Label>
-      <div className={styles['stepper']}>
+      <Form.Label className='form-field-label'>Antal personer</Form.Label>
+      <div className={`form-field-control ${styles['stepper']}`}>
         <button
           className={styles['stepper-button']}
           type='button'
