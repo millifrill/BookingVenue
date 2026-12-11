@@ -2,22 +2,21 @@ INSERT INTO City (name) VALUES
 ('Stockholm'), ('Göteborg'), ('Malmö'), ('Uppsala'), ('Örebro'), ('Linköping'), ('Umeå');
 
 INSERT INTO Venue (cityId, name, street, postalNumber, description, space, capacity, pricePerHour, imageURL) VALUES
-(1, 'Konferensrum Ljuset',  'Storgatan 1',        '11129', 'Ljust konferensrum med projektor och whiteboard, perfekt för workshops, möten och presentationer. Lokalen rymmer upp till 20 personer och är enkel att anpassa efter olika upplägg. Här finns allt du behöver för ett effektivt och fokuserat möte.',      40,   20,  500,  'https://images.pexels.com/photos/16585156/pexels-photo-16585156.jpeg'),
-(2, 'Padelcenter Göteborg', 'Lillgatan 12',       '41103', 'Padelbana inomhus med belysning och omklädningsrum, så att du kan spela oavsett väder och tid på dygnet. Banan passar fyra spelare och fungerar lika bra för vänmatcher som för träning. Efter matchen kan du i lugn och ro byta om i omklädningsrummet.', 200,  4,   300,  'https://images.pexels.com/photos/32474981/pexels-photo-32474981.jpeg'),
-(3, 'Festvåningen Hamnen',  'Hamngatan 5',        '21121', 'Festlokal med bar, kök och dansgolv för upp till 80 gäster. Lokalen passar utmärkt för bröllop, födelsedagar och företagsfester. Med eget kök och egen bar kan du enkelt ordna både mat och dryck på plats.',                                              150,  80,  1200, 'https://images.pexels.com/photos/17294774/pexels-photo-17294774.jpeg'),
-(4, 'Mötesplats Uppsala',   'Kungsgatan 22',      '75331', DEFAULT,                                                                                                                                                                                                                                                    25,   10,  350,  'https://images.pexels.com/photos/22718136/pexels-photo-22718136.jpeg'),
-(5, 'Dansstudion Rytmen',   'Drottninggatan 8',   '70210', 'Danslokal med spegelvägg och ljudanläggning där upp till 30 personer får gott om utrymme att röra sig. Lokalen passar för danslektioner, repetitioner och workshops. Den rymliga ytan gör det enkelt att öva in koreografi i grupp.',                      120,  30,  600,  'https://images.pexels.com/photos/1398266/pexels-photo-1398266.jpeg'),
-(2, 'Loftet Haga',          'Östra Hamngatan 14', '41110', 'Industriloft med högt i tak och en rå, öppen atmosfär som ger varje event en egen karaktär. Lokalen rymmer upp till 40 personer och passar för fester, pop-ups och utställningar. Den stora ytan gör det enkelt att möblera efter eget behov.',            90,   40,  900,  'https://images.pexels.com/photos/7031834/pexels-photo-7031834.jpeg'),
-(1, 'Aulan Sveavägen',      'Sveavägen 40',       '11134', 'Auditorium med scen, ljud och ljus för upp till 150 personer. Lokalen passar för konferenser, föreläsningar och konserter. Den professionella tekniken gör att både talare och artister kommer till sin rätt.',                                            300,  150, 2500, DEFAULT),
-(6, 'Östgötahallen',        'Norra Storgatan 3',  '58222', 'Inomhushall för fotboll och andra bollsporter med gott om plats för både träning och matcher. Hallen kan användas året runt oavsett väder. Den passar för föreningar, företagsturneringar och privata grupper.',                                           1800, 22,  1500, 'https://images.pexels.com/photos/36293742/pexels-photo-36293742.jpeg'),
-(1, 'Takterrassen Strand',  'Strandvägen 7',      '11456', 'Takterrass med utsikt över vattnet, perfekt för afterwork, middagar och sommarfester. Terrassen rymmer upp till 50 gäster och ger en minnesvärd inramning till både firande och nätverkande. Här får varje tillfälle en extra speciell känsla.',           110,  50,  1800, 'https://images.pexels.com/photos/1955986/pexels-photo-1955986.jpeg'),
-(7, 'Ljudstudion Norr',     'Kyrkogatan 19',      '90325', DEFAULT,                                                                                                                                                                                                                                                    18,   5,   400,  DEFAULT),
-(1, 'Ateljén Hornstull',    'Hornsgatan 88',      '11726', 'Liten ateljé med dagsljus för möten och workshops.',                                                                                                                                                                                                       35,   12,  450,  DEFAULT),
-(1, 'Rummet Södermalm',     'Götgatan 41',        '11621', 'Enkelt mötesrum utan fasta bokningar.',                                                                                                                                                                                                                    28,   10,  400,  DEFAULT),
-(1, 'Salongen Vasastan',    'Odengatan 16',       '11351', 'Liten salong för presentationer i liten grupp.',                                                                                                                                                                                                           42,   18,  550,  DEFAULT),
-(1, 'Kontoret Kungsholmen', 'Fleminggatan 9',     '11226', 'Tyst kontorsrum för arbetsmöten.',                                                                                                                                                                                                                         24,   8,   350,  DEFAULT),
-(2, 'Studion Majorna',      'Karl Johansgatan 5', '41455', 'Öppen studioyta som går att möblera fritt.',                                                                                                                                                                                                               60,   20,  600,  DEFAULT);
-
+(1, 'Konferensrum Ljuset',  'Storgatan 1',        '11129', 'Rummet ligger en trappa upp och har stora fönster ut mot en lugn innergård. Det går att möblera om borden själv beroende på om ni ska sitta i grupper eller runt ett långbord. Kaffe och te ingår i bokningen och står framdukat i korridoren.',                                                      40,   20,  500,  'https://images.pexels.com/photos/16585156/pexels-photo-16585156.jpeg'),
+(2, 'Padelcenter Södra',    'Lillgatan 12',       '41103', 'Banan har högt i tak och ett nyare konstgräs med jämn studs. Kod till ytterdörren skickas ut på sms en timme innan bokad tid. Racketar och bollar finns att hyra i en varuautomat direkt innanför entrén.',                                                                                           200,  4,   300,  'https://images.pexels.com/photos/32474981/pexels-photo-32474981.jpeg'),
+(3, 'Festvåningen Hamnen',  'Hamngatan 5',        '21121', 'Lokalen har en öppen planlösning med långbord som enkelt kan skjutas åt sidan när det är dags för dans. Egen mat och dryck får tas med, men städning efteråt ansvarar man själv för om det inte bokas till separat.',                                                                                 150,  80,  1200, 'https://images.pexels.com/photos/17294774/pexels-photo-17294774.jpeg'),
+(4, 'Mötesrum Norra',       'Kungsgatan 22',      '75331', 'Ett enkelt och tyst rum som ligger några minuters promenad från tågstationen. Insläpp sker via portkod så ni behöver inte hämta någon nyckel i förväg. Utanför rummet finns en kaffemaskin och vattenkylare som ingår att använda.',                                                                  25,   10,  350,  'https://images.pexels.com/photos/22718136/pexels-photo-22718136.jpeg'),
+(5, 'Dansstudion Rytmen',   'Drottninggatan 8',   '70210', 'Salen har ett sviktande trägolv och speglar längs hela ena långsidan. Endast inneskor med ljusa sulor eller barfota är tillåtet inne på dansgolvet. Nyckel hämtas i nyckelskåpet vid entrén och lämnas tillbaka direkt efter passet.',                                                                120,  30,  600,  'https://images.pexels.com/photos/1398266/pexels-photo-1398266.jpeg'),
+(2, 'Loftet Haga',          'Östra Hamngatan 14', '41110', 'Gammal verkstadslokal med tegelväggar, betonggolv och rejäla takfönster som ger bra dagsljus. Det finns fällbord och stolar i ett förråd som ni får ställa fram precis som ni vill. Lokalen lämnas grovstädad med soporna utburna till miljörummet.',                                                 90,   40,  900,  'https://images.pexels.com/photos/7031834/pexels-photo-7031834.jpeg'),
+(1, 'Aulan Sveavägen',      'Sveavägen 40',       '11134', 'Sluttande gradäng med fasta stolar och nedfällbara skrivskivor på varje plats. Akustiken är anpassad för tal så man hörs bra även längst bak i salen. En vaktmästare möter upp på plats en halvtimme före start för att låsa upp.',                                                                   300,  150, 2500, DEFAULT),
+(6, 'Östgötahallen',        'Norra Storgatan 3',  '58222', 'Fullstor sporthall med uppvärmt golv som går att boka året runt. Målburar, koner och västar står i redskapsrummet och får lånas under tiden ni är där. Tänk på att lämna planen i tid eftersom nästa lag ofta kliver på direkt efteråt.',                                                             1800, 22,  1500, 'https://images.pexels.com/photos/36293742/pexels-photo-36293742.jpeg'),
+(1, 'Takterrassen Strand',  'Strandvägen 7',      '11456', 'Terrassen ligger högst upp i huset med utsikt ut över vattnet och eftermiddagssol. En del av ytan ligger under tak med infravärme om det skulle bli kyligt framåt kvällen. Glas och porslin ingår inte, så det behöver ni ta med själva.',                                                            110,  50,  1800, 'https://images.pexels.com/photos/1955986/pexels-photo-1955986.jpeg'),
+(7, 'Ljudstudion Norr',     'Kyrkogatan 19',      '90325', DEFAULT,                                                                                                                                                                                                                                                                                               18,   5,   400,  'https://images.pexels.com/photos/8197270/pexels-photo-8197270.jpeg'),
+(1, 'Ateljén Hornstull',    'Hornsgatan 88',      '11726', 'Ligger i gatuplan med stora skyltfönster och ett rejält arbetsbord mitt i rummet. Underlaget tål lite stök, så det går bra att måla, bygga prototyper eller packa material. Persienner finns om ni vill skärma av insynen från gatan.',                                                               35,   12,  450,  'https://images.pexels.com/photos/18644891/pexels-photo-18644891.jpeg'),
+(1, 'Rummet Södermalm',     'Götgatan 41',        '11621', 'Ett avskilt rum mot bakgården där man slipper trafikljudet utanför. Möbleringen består av ett vanligt konferensbord och bekväma kontorsstolar. Passar bäst för korta avstämningar eller när man bara behöver sitta ostört några timmar.',                                                             28,   10,  400,  'https://images.pexels.com/photos/4307568/pexels-photo-4307568.jpeg'),
+(1, 'Salongen Vasastan',    'Odengatan 16',       '11351', 'Sekelskiftesrum med fiskbensparkett, kakelugn och drygt tre meter i takhöjd. Rummet är möblerat med både fåtöljer och ett större bord för sittande samtal. Skor tas av i hallen eller så använder man skoskydden som står vid dörren.',                                                               42,   18,  550,  'https://images.pexels.com/photos/27409006/pexels-photo-27409006.jpeg'),
+(1, 'Kontoret Kungsholmen', 'Fleminggatan 9',     '11226', 'Mindre arbetsrum som delas av med glasväggar mot resten av kontorshotellet. Det finns gott om eluttag längs väggarna och bra belysning över bordet. Bra alternativ när ett litet gäng behöver stänga in sig och beta av en deadline.',                                                                24,   8,   350,  'https://images.pexels.com/photos/5444195/pexels-photo-5444195.jpeg'),
+(2, 'Studion Majorna',      'Karl Johansgatan 5', '41455', 'Öppen lokal på bottenvåningen med egen ingång direkt från trottoaren. Det är enkelt att bära in utrustning eller möbler tack vare en bred dubbeldörr. Rummet hyrs ut tomt som standard, men stolar finns att plocka fram ur förrådet.',                                                               60,   20,  600,  'https://images.pexels.com/photos/7802300/pexels-photo-7802300.jpeg');
 
 INSERT INTO Booking (bookingId, venueId, firstName, lastName, startTime, endTime) VALUES
 -- Lokal 1: Konferensrum, Stockholm
@@ -28,8 +27,8 @@ INSERT INTO Booking (bookingId, venueId, firstName, lastName, startTime, endTime
 ('E6F7G8H9', 1,  'Samir',    'Haddad',    '2026-12-03 14:00', '2026-12-03 17:00'),
 -- Lokal 2: Padelbana, Göteborg
 ('F7G8H9J2', 2,  'Erik',     'Nilsson',   '2026-10-06 18:00', '2026-10-06 19:00'),
-('G8H9J2K3', 2,  'Maja',     'Berg',      '2026-10-06 18:00', '2026-10-06 19:00'),
-('H9J2K3M4', 2,  'Oskar',    'Holm',      '2026-10-20 19:00', '2026-10-20 20:30'),
+('G8H9J2K3', 2,  'Maja',     'Berg',      '2026-10-07 18:00', '2026-10-07 19:00'),
+('H9J2K3M4', 2,  'Oskar',    'Holm',      '2026-10-20 19:00', '2026-10-20 20:00'),
 ('J2K3M4N5', 2,  'Tove',     'Ahlberg',   '2026-11-09 17:00', '2026-11-09 18:00'),
 ('K3M4N5P6', 2,  'Rasmus',   'Dahl',      '2026-12-07 20:00', '2026-12-07 21:00'),
 -- Lokal 3: Festlokal, Malmö
@@ -43,13 +42,13 @@ INSERT INTO Booking (bookingId, venueId, firstName, lastName, startTime, endTime
 ('T2U3V4W5', 4,  'Nils',     'Karlsson',  '2026-10-08 13:00', '2026-10-08 14:00'),
 ('U3V4W5X6', 4,  'Alva',     'Månsson',   '2026-11-05 09:00', '2026-11-05 11:00'),
 ('V4W5X6Y7', 4,  'Daniel',   'Roos',      '2026-11-25 15:00', '2026-11-25 17:00'),
-('W5X6Y7Z8', 4,  'Ebba',     'Lindgren',  '2026-12-10 10:00', '2026-12-10 12:00'),
+('W5X6Y7Z8', 4,  'Ebba',     'Lindgren',  '2027-01-10 10:00', '2027-01-10 12:00'),
 -- Lokal 5: Danslokal, Örebro
 ('X6Y7Z8A3', 5,  'Elin',     'Persson',   '2026-10-12 18:00', '2026-10-12 20:00'),
 ('Y7Z8A3B4', 5,  'Viktor',   'Olsson',    '2026-10-26 18:00', '2026-10-26 20:00'),
 ('Z8A3B4C5', 5,  'Moa',      'Engström',  '2026-11-02 18:00', '2026-11-02 20:00'),
 ('A3B4C5D6', 5,  'Axel',     'Wallin',    '2026-11-23 19:00', '2026-11-23 21:00'),
-('B4C5D6E7', 5,  'Ida',      'Pettersson','2026-12-14 18:00', '2026-12-14 20:00'),
+('B4C5D6E7', 5,  'Ida',      'Pettersson','2026-12-30 18:00', '2026-12-30 20:00'),
 -- Lokal 6: Industriloft, Göteborg
 ('C5D6E7F8', 6,  'Hanna',    'Larsson',   '2026-10-10 12:00', '2026-10-10 18:00'),
 ('D6E7F8G9', 6,  'Jonas',    'Blom',      '2026-10-24 14:00', '2026-10-24 22:00'),
@@ -61,7 +60,7 @@ INSERT INTO Booking (bookingId, venueId, firstName, lastName, startTime, endTime
 ('J3K4M5N6', 7,  'Amanda',   'Forsberg',  '2026-10-29 09:00', '2026-10-29 12:00'),
 ('K4M5N6P7', 7,  'Patrik',   'Sundin',    '2026-11-17 09:00', '2026-11-17 16:00'),
 ('M5N6P7Q8', 7,  'Louise',   'Hedberg',   '2026-12-01 10:00', '2026-12-01 15:00'),
-('N6P7Q8R9', 7,  'Stefan',   'Ivarsson',  '2026-12-09 09:00', '2026-12-09 17:00'),
+('N6P7Q8R9', 7,  'Stefan',   'Ivarsson',  '2026-12-28 09:00', '2026-12-28 17:00'),
 -- Lokal 8: Inomhushall, Linköping
 ('P7Q8R9S2', 8,  'Fredrik',  'Sandberg',  '2026-10-07 19:00', '2026-10-07 21:00'),
 ('Q8R9S2T3', 8,  'Lena',     'Wikström',  '2026-10-21 19:00', '2026-10-21 21:00'),
@@ -73,7 +72,7 @@ INSERT INTO Booking (bookingId, venueId, firstName, lastName, startTime, endTime
 ('V5W6X7Y8', 9,  'Joakim',   'Berglund',  '2026-10-18 15:00', '2026-10-18 21:00'),
 ('W6X7Y8Z9', 9,  'Helena',   'Kron',      '2026-11-07 16:00', '2026-11-07 22:00'),
 ('X7Y8Z9A2', 9,  'Pontus',   'Edlund',    '2026-11-27 17:00', '2026-11-27 23:00'),
-('Y8Z9A2B3', 9,  'Agnes',    'Holmgren',  '2026-12-20 15:00', '2026-12-20 21:00'),
+('Y8Z9A2B3', 9,  'Agnes',    'Holmgren',  '2027-01-05 15:00', '2027-01-05 21:00'),
 -- Lokal 10: Studio, Umeå
 ('Z9A2B3C4', 10, 'Anders',   'Nyström',   '2026-10-09 10:00', '2026-10-09 12:00'),
 ('B2C3D4E5', 10, 'Julia',    'Hedlund',   '2026-10-09 13:00', '2026-10-09 15:00'),
@@ -86,13 +85,13 @@ INSERT INTO Amenity (name) VALUES
 ('Kök'), ('Omklädningsrum'), ('Parkering'), ('Scen'), ('Tillgänglighetsanpassat');
 
 INSERT INTO VenueAmenity (venueId, amenityId) VALUES
-(1, 1), (1, 2), (1, 3), (1, 8),            -- Konferensrum Ljuset: WiFi, Projektor, Whiteboard, Parkering
+(1, 1), (1, 2), (1, 3), (1, 8),            -- Konferensrum: WiFi, Projektor, Whiteboard, Parkering
 (2, 7), (2, 8),                            -- Padelcenter: Omklädningsrum, Parkering
 (3, 4), (3, 5), (3, 6), (3, 10),           -- Festvåningen: Ljudanläggning, Bar, Kök, Tillgänglighetsanpassat
-(4, 1), (4, 3),                            -- Mötesplats Uppsala: WiFi, Whiteboard
+(4, 1), (4, 3),                            -- Mötesrum: WiFi, Whiteboard
 (5, 4), (5, 7),                            -- Dansstudion: Ljudanläggning, Omklädningsrum
-(6, 1), (6, 4), (6, 8),                    -- Loftet Haga: WiFi, Ljudanläggning, Parkering
-(7, 1), (7, 2), (7, 4), (7, 9), (7, 10),   -- Aulan Sveavägen: WiFi, Projektor, Ljudanläggning, Scen, Tillgänglighetsanpassat
+(6, 1), (6, 4), (6, 8),                    -- Loftet: WiFi, Ljudanläggning, Parkering
+(7, 1), (7, 2), (7, 4), (7, 9), (7, 10),   -- Aulan: WiFi, Projektor, Ljudanläggning, Scen, Tillgänglighetsanpassat
 (8, 7), (8, 8),                            -- Östgötahallen: Omklädningsrum, Parkering
 (9, 4), (9, 5), (9, 10),                   -- Takterrassen: Ljudanläggning, Bar, Tillgänglighetsanpassat
-(10, 1), (10, 4);                          -- Ljudstudion Norr: WiFi, Ljudanläggning
+(10, 1), (10, 4);                          -- Ljudstudion: WiFi, Ljudanläggning
