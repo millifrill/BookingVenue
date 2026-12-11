@@ -91,7 +91,6 @@ export default function AddVenueForm({
 
   return (
     <Form
-      className={styles['booking']}
       onSubmit={handleSubmit}
       noValidate>
       <Form.Group
@@ -256,7 +255,7 @@ export default function AddVenueForm({
         />
       </Form.Group>
       <Button
-        className='w-100'
+        className='w-100 mt-4'
         variant='primary'
         type='submit'>
         {submitLabel}
