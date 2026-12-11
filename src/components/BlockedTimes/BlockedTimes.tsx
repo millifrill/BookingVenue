@@ -8,14 +8,14 @@ import AddBlockedTimeForm from '../AddBlockedTimeForm/AddBlockedTimeForm';
 import { API_URL } from '../../utils/constants';
 import type { BlockedTime } from '../../types/BlockedTime';
 import { useAdminAuth } from '../../context/AdminContext/useAdminContext';
-import styles from '../AddBlockedTimeForm/AddBlockedTimeForm.module.css';
+// import styles from '../AddBlockedTimeForm/AddBlockedTimeForm.module.css';
 
 export default function BlockedTimes({ venue }: { venue: Venue }) {
   const [showModal, setShowModal] = useState(false);
   const [allBlockings, setAllBlockings] = useState<BlockedTime[]>([]);
   const { token } = useAdminAuth();
   const [showAddBlockingForm, setShowAddBlockingForm] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  // const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [reloadCount, setReloadCount] = useState(0);
   const reloadBlockings = useCallback(
     () => setReloadCount((count) => count + 1),
@@ -29,7 +29,7 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
 
   useEffect(() => {
     async function getBlockedTimes() {
-      setErrorMsg(null);
+      // setErrorMsg(null);
 
       try {
         const res = await axios.get<BlockedTime[]>(
@@ -39,7 +39,7 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
         setAllBlockings(res.data);
       } catch (error) {
         console.error('Failed to fetch blockings', error);
-        setErrorMsg('Misslyckades med att ladda blockeringarna');
+        // setErrorMsg('Misslyckades med att ladda blockeringarna');
       }
     }
     getBlockedTimes();
@@ -61,7 +61,11 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
         show={showModal}
         onHide={handleClose}>
         <Modal.Header closeButton>
-          <Modal.Title>Blockeringar</Modal.Title>
+          {showAddBlockingForm === true ? (
+            <Modal.Title>Lägg till blockeringar</Modal.Title>
+          ) : (
+            <Modal.Title>Blockeringar</Modal.Title>
+          )}
         </Modal.Header>
         <Modal.Body>
           {showAddBlockingForm === true ? (
@@ -78,9 +82,6 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
                 className='btn btn-outline'>
                 <PlusLg /> Lägg till blockering
               </Button>
-              {errorMsg && (
-                <p className={styles['success-message']}>{errorMsg}</p>
-              )}
               <BlockedTimeList
                 allBlockings={allBlockings}
                 venue={venue}
