@@ -1,53 +1,57 @@
 import { Route, Routes, Navigate } from 'react-router-dom';
-import VenueDetailPage from './pages/VenuePage';
-import NotFoundPage from './pages/NotFoundPage';
 import Footer from './components/Footer/Footer';
 import Header from './components/Header/Header';
-import HomePage from './pages/HomePage';
-import FindBookingPage from './pages/FindBookingPage';
-import AdminLoginPage from './pages/AdminLoginPage';
-import AdminPage from './pages/AdminPage';
+import { lazy, Suspense } from 'react';
+
+const HOMEPAGE = lazy(() => import('./pages/HomePage'));
+const VENUEPAGE = lazy(() => import('./pages/VenuePage'));
+const FINDBOOKINGPAGE = lazy(() => import('./pages/FindBookingPage'));
+const ADMINPAGE = lazy(() => import('./pages/AdminPage'));
+const ADMINLOGINPAGE = lazy(() => import('./pages/AdminLoginPage'));
+const NOTFOUNDPAGE = lazy(() => import('./pages/NotFoundPage'));
 
 function App() {
   return (
     <div className='app'>
       <Header />
       <main className='app-main'>
-        <Routes>
-          <Route
-            path='/'
-            element={<HomePage />}
-          />
-          <Route
-            path='/venue/:id'
-            element={<VenueDetailPage />}
-          />
-          <Route
-            path='/hitta-bokning'
-            element={<FindBookingPage />}
-          />
-          <Route
-            path='/admin'
-            element={<AdminPage />}
-          />
-          <Route
-            path='/admin/login'
-            element={<AdminLoginPage />}
-          />
-          <Route
-            path='/404'
-            element={<NotFoundPage />}
-          />
-          <Route
-            path='*'
-            element={
-              <Navigate
-                to='/404'
-                replace
-              />
-            }
-          />
-        </Routes>
+        <Suspense fallback={<>Laddar...</>}>
+          <Routes>
+            <Route
+              path='/'
+              element={<HOMEPAGE />}
+            />
+            <Route
+              path='/venue/:id'
+              element={<VENUEPAGE />}
+            />
+            <Route
+              path='/hitta-bokning'
+              element={<FINDBOOKINGPAGE />}
+            />
+            <Route
+              path='/admin'
+              element={<ADMINPAGE />}
+            />
+            <Route
+              path='/admin/login'
+              element={<ADMINLOGINPAGE />}
+            />
+            <Route
+              path='/404'
+              element={<NOTFOUNDPAGE />}
+            />
+            <Route
+              path='*'
+              element={
+                <Navigate
+                  to='/404'
+                  replace
+                />
+              }
+            />
+          </Routes>
+        </Suspense>
       </main>
       <Footer />
     </div>

@@ -3,6 +3,8 @@ import styles from './VenueCard.module.css';
 import type { Venue } from '../../types/Venue';
 import { Link } from 'react-router-dom';
 import { GeoAlt, HouseDoor, People, Tag } from 'react-bootstrap-icons';
+import { imageSrc } from '../../utils/imageSrc';
+
 function VenueCard({ venue }: { venue: Venue }) {
   return (
     <Card
@@ -10,8 +12,7 @@ function VenueCard({ venue }: { venue: Venue }) {
       data-cy='venue-card'>
       <Card.Img
         className={styles['venue-img']}
-        variant='top'
-        src={venue.imageURL}
+        src={imageSrc(venue.imageURL, 'medium')}
         alt={venue.name}
       />
       <Card.Body>
