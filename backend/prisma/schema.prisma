@@ -25,6 +25,7 @@ model Booking {
   endTime   DateTime @map("endtime") @db.Timestamptz(6)
   venue     Venue    @relation(fields: [venueId], references: [venueId], onDelete: NoAction, onUpdate: NoAction)
 
+  @@index([venueId, endTime], map: "idx_booking_venue_end")
   @@map("booking")
 }
 
@@ -75,5 +76,6 @@ model BlockedTime {
   endTime       DateTime @map("endtime") @db.Timestamptz(6)
   venue         Venue    @relation(fields: [venueId], references: [venueId], onDelete: NoAction, onUpdate: NoAction)
 
+  @@index([venueId, endTime], map: "idx_blockedtime_venue_end")
   @@map("blockedtime")
 }

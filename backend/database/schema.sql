@@ -36,6 +36,9 @@ CREATE TABLE BlockedTime (
 	CHECK (endTime > startTime)
 );
 
+-- Gör kontrollen av krockande blockeringar snabbare
+CREATE INDEX idx_blockedtime_venue_end ON BlockedTime (venueId, endTime);
+
 CREATE TABLE Booking (
 	bookingId CHAR(8) PRIMARY KEY,
 	venueId INT NOT NULL,
@@ -46,6 +49,9 @@ CREATE TABLE Booking (
 	FOREIGN KEY (venueId) REFERENCES Venue(venueId),
 	CHECK (endTime > startTime)
 );
+
+-- Gör kontrollen av krockande bokningar snabbare
+CREATE INDEX idx_booking_venue_end ON Booking (venueId, endTime);
 
 CREATE TABLE Amenity (
 	amenityId INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
