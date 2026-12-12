@@ -11,16 +11,7 @@ export function formatClock(isoTime: string): string {
   });
 }
 
-export function formatBookingDate(startTime: string): string {
-  const formattedDate = new Date(startTime).toLocaleDateString(LOCALE, {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short',
-  });
-  return capitalize(formattedDate);
-}
-
-export function formatBookingTime(startTime: string, endTime: string): string {
+export function formatTime(startTime: string, endTime: string): string {
   return `${formatClock(startTime)}–${formatClock(endTime)}`;
 }
 
@@ -29,6 +20,15 @@ export function todayIso(): string {
   const month = String(now.getMonth() + 1).padStart(2, '0');
   const day = String(now.getDate()).padStart(2, '0');
   return `${now.getFullYear()}-${month}-${day}`;
+}
+
+export function formatShortDate(startTime: string): string {
+  const formattedDate = new Date(startTime).toLocaleDateString(LOCALE, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+  });
+  return capitalize(formattedDate);
 }
 
 export function formatLongDate(isoDate: string): string {
