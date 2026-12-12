@@ -3,7 +3,7 @@ import { formatShortDate, formatTime } from '../../src/utils/formatDate.ts';
 const at = (hour: number, minute = 0) =>
   new Date(2026, 9, 23, hour, minute).toISOString();
 
-describe('formatBooking', () => {
+describe('formatDate', () => {
   it('Given a start time on Friday 23 October, When formatting the date, Then it is shown as "Fre 23 okt."', () => {
     expect(formatShortDate(at(10))).to.equal('Fre 23 okt.');
   });
