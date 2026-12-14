@@ -2,8 +2,8 @@ import { Route, Routes, Navigate } from 'react-router-dom';
 import Footer from './components/Footer/Footer';
 import Header from './components/Header/Header';
 import { lazy, Suspense } from 'react';
+import HomePage from './pages/HomePage';
 
-const HOMEPAGE = lazy(() => import('./pages/HomePage'));
 const VENUEPAGE = lazy(() => import('./pages/VenuePage'));
 const FINDBOOKINGPAGE = lazy(() => import('./pages/FindBookingPage'));
 const ADMINPAGE = lazy(() => import('./pages/AdminPage'));
@@ -19,7 +19,7 @@ function App() {
           <Routes>
             <Route
               path='/'
-              element={<HOMEPAGE />}
+              element={<HomePage />}
             />
             <Route
               path='/venue/:id'
