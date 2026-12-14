@@ -1,8 +1,8 @@
 import { useState, type SubmitEvent } from 'react';
 import { Button, Form } from 'react-bootstrap';
-import DateTimeFilter, {
-  type DateTimeFilterValue,
-} from '../DateTimeFilter/DateTimeFilter';
+import DateTimeRangePicker, {
+  type DateTimeRangePickerValue,
+} from '../DateTimeRangePicker/DateTimeRangePicker';
 import styles from '../AddBlockedTimeForm/AddBlockedTimeForm.module.css';
 import {
   API_URL,
@@ -16,7 +16,7 @@ import { useAdminAuth } from '../../context/AdminContext/useAdminContext';
 export default function AddBlockedTimeForm({ venueId }: { venueId: number }) {
   const [reason, setReason] = useState<string>('');
   const { token, setToken, setIsLoggedIn } = useAdminAuth();
-  const [dateTime, setDateTime] = useState<DateTimeFilterValue>({
+  const [dateTime, setDateTime] = useState<DateTimeRangePickerValue>({
     date: '',
     from: '',
     to: '',
@@ -87,7 +87,7 @@ export default function AddBlockedTimeForm({ venueId }: { venueId: number }) {
           onChange={(e) => setReason(e.target.value)}
         />
       </Form.Group>
-      <DateTimeFilter
+      <DateTimeRangePicker
         value={dateTime}
         onChange={setDateTime}
       />
