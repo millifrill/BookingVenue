@@ -4,6 +4,7 @@ import DeleteVenue from '../DeleteVenue/DeleteVenue';
 import { GeoAlt } from 'react-bootstrap-icons';
 import BlockedTimes from '../BlockedTimes/BlockedTimes';
 import EditVenueButton from '../EditVenueButton/EditVenueButton';
+import { imageSrc } from '../../utils/imageSrc';
 
 export default function AdminVenueCard({ venue }: { venue: Venue }) {
   return (
@@ -11,8 +12,9 @@ export default function AdminVenueCard({ venue }: { venue: Venue }) {
       <section className={styles['admin-image-info']}>
         <img
           className={styles['admin-image']}
-          src={venue.imageURL}
+          src={imageSrc(venue.imageURL, 'medium')}
           alt={venue.name}
+          loading='lazy'
         />
         <div className={styles['admin-text']}>
           <h3>{venue.name}</h3>
