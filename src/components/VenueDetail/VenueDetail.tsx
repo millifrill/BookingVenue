@@ -3,6 +3,7 @@ import type { Venue } from '../../types/Venue';
 import { Image } from 'react-bootstrap';
 import styles from './VenueDetail.module.css';
 import { Link } from 'react-router-dom';
+import { imageSrc } from '../../utils/imageSrc';
 import {
   ArrowLeft,
   Tag,
@@ -53,7 +54,7 @@ export default function VenueDetail({ venue }: VenueDetailProps) {
         <ArrowLeft /> Alla Lokaler
       </Link>
       <Image
-        src={venue.imageURL}
+        src={imageSrc(venue.imageURL, 'landscape')}
         alt={venue.name}
         className={styles['image']}
       />
