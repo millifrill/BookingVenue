@@ -34,12 +34,12 @@ export default function UpdateBookingForm({
   return (
     <aside className={styles['booking']}>
       <Form.Group
-        className={styles['field']}
+        className='field'
         controlId='updateBookingDate'>
         <Form.Label>Datum</Form.Label>
         <Form.Control
           data-cy='update-booking-date'
-          className={styles['input']}
+          className='input'
           type='date'
           min={todayIso()}
           value={date}
@@ -48,11 +48,11 @@ export default function UpdateBookingForm({
       </Form.Group>
       <div className={styles['time-row']}>
         <Form.Group
-          className={styles['field']}
+          className='field'
           controlId='updateBookingFrom'>
           <Form.Label>Från</Form.Label>
           <Form.Select
-            className={styles['input']}
+            className='input'
             value={from}
             onChange={(e) => setFrom(e.target.value)}>
             <option value=''>--:--</option>
@@ -66,11 +66,11 @@ export default function UpdateBookingForm({
           </Form.Select>
         </Form.Group>
         <Form.Group
-          className={styles['field']}
+          className='field'
           controlId='updateBookingTo'>
           <Form.Label>Till</Form.Label>
           <Form.Select
-            className={styles['input']}
+            className='input'
             value={to}
             onChange={(e) => setTo(e.target.value)}>
             <option value=''>--:--</option>

@@ -79,11 +79,11 @@ export default function Booking({ venue }: { venue: Venue }) {
     <aside className={styles['booking']}>
       <h2>Boka</h2>
       <Form.Group
-        className={styles['field']}
+        className='field'
         controlId='bookingDate'>
         <Form.Label>Datum</Form.Label>
         <Form.Control
-          className={styles['input']}
+          className='input'
           type='date'
           min={todayIso()}
           value={date}
@@ -92,11 +92,11 @@ export default function Booking({ venue }: { venue: Venue }) {
       </Form.Group>
       <div className={styles['time-row']}>
         <Form.Group
-          className={styles['field']}
+          className='field'
           controlId='bookingFrom'>
           <Form.Label>Från</Form.Label>
           <Form.Select
-            className={styles['input']}
+            className='input'
             value={from}
             onChange={(e) => setFrom(e.target.value)}>
             <option value=''>--:--</option>
@@ -110,11 +110,11 @@ export default function Booking({ venue }: { venue: Venue }) {
           </Form.Select>
         </Form.Group>
         <Form.Group
-          className={styles['field']}
+          className='field'
           controlId='bookingTo'>
           <Form.Label>Till</Form.Label>
           <Form.Select
-            className={styles['input']}
+            className='input'
             value={to}
             onChange={(e) => setTo(e.target.value)}>
             <option value=''>--:--</option>
@@ -188,22 +188,22 @@ export default function Booking({ venue }: { venue: Venue }) {
               onSubmit={handleConfirm}
               noValidate>
               <Form.Group
-                className={styles['field']}
+                className='field'
                 controlId='firstName'>
                 <Form.Label>Förnamn</Form.Label>
                 <Form.Control
-                  className={styles['input']}
+                  className='input'
                   type='text'
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                 />
               </Form.Group>
               <Form.Group
-                className={styles['field']}
+                className='field'
                 controlId='lastName'>
                 <Form.Label>Efternamn</Form.Label>
                 <Form.Control
-                  className={styles['input']}
+                  className='input'
                   type='text'
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}

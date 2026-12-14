@@ -3,7 +3,6 @@ import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import type { City } from '../../types/Venue';
 import { validateVenue, type VenueErrors } from '../../utils/validateVenue';
-import styles from '../Booking/Booking.module.css';
 
 export type NewVenue = {
   cityId: number;
@@ -94,11 +93,11 @@ export default function AddVenueForm({
       onSubmit={handleSubmit}
       noValidate>
       <Form.Group
-        className={styles['field']}
+        className='field'
         controlId={`${idPrefix}venueName`}>
         <Form.Label>Namn</Form.Label>
         <Form.Control
-          className={styles['input']}
+          className='input'
           type='text'
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -112,11 +111,11 @@ export default function AddVenueForm({
         )}
       </Form.Group>
       <Form.Group
-        className={styles['field']}
+        className='field'
         controlId={`${idPrefix}venueCity`}>
         <Form.Label>Stad</Form.Label>
         <Form.Select
-          className={styles['input']}
+          className='input'
           value={cityId}
           onChange={(e) => setCityId(e.target.value)}>
           <option value=''>Välj stad</option>
@@ -137,11 +136,11 @@ export default function AddVenueForm({
         )}
       </Form.Group>
       <Form.Group
-        className={styles['field']}
+        className='field'
         controlId={`${idPrefix}venueStreet`}>
         <Form.Label>Gatuadress</Form.Label>
         <Form.Control
-          className={styles['input']}
+          className='input'
           type='text'
           value={street}
           onChange={(e) => setStreet(e.target.value)}
@@ -155,11 +154,11 @@ export default function AddVenueForm({
         )}
       </Form.Group>
       <Form.Group
-        className={styles['field']}
+        className='field'
         controlId={`${idPrefix}venuePostalNumber`}>
         <Form.Label>Postnummer</Form.Label>
         <Form.Control
-          className={styles['input']}
+          className='input'
           type='text'
           value={postalNumber}
           onChange={(e) => setPostalNumber(e.target.value)}
@@ -173,11 +172,11 @@ export default function AddVenueForm({
         )}
       </Form.Group>
       <Form.Group
-        className={styles['field']}
+        className='field'
         controlId={`${idPrefix}venueSpace`}>
         <Form.Label>Yta (m²)</Form.Label>
         <Form.Control
-          className={styles['input']}
+          className='input'
           type='text'
           inputMode='numeric'
           pattern='[0-9]*'
@@ -193,11 +192,11 @@ export default function AddVenueForm({
         )}
       </Form.Group>
       <Form.Group
-        className={styles['field']}
+        className='field'
         controlId={`${idPrefix}venueCapacity`}>
         <Form.Label>Max antal personer</Form.Label>
         <Form.Control
-          className={styles['input']}
+          className='input'
           type='text'
           inputMode='numeric'
           pattern='[0-9]*'
@@ -213,11 +212,11 @@ export default function AddVenueForm({
         )}
       </Form.Group>
       <Form.Group
-        className={styles['field']}
+        className='field'
         controlId={`${idPrefix}venuePricePerHour`}>
         <Form.Label>Pris per timme (kr)</Form.Label>
         <Form.Control
-          className={styles['input']}
+          className='input'
           type='text'
           inputMode='numeric'
           pattern='[0-9]*'
@@ -233,22 +232,22 @@ export default function AddVenueForm({
         )}
       </Form.Group>
       <Form.Group
-        className={styles['field']}
+        className='field'
         controlId={`${idPrefix}venueDescription`}>
         <Form.Label>Beskrivning (valfritt)</Form.Label>
         <Form.Control
-          className={styles['input']}
+          className='input'
           type='text'
           value={description}
           onChange={(e) => setDescription(e.target.value)}
         />
       </Form.Group>
       <Form.Group
-        className={styles['field']}
+        className='field'
         controlId={`${idPrefix}venueImageUrl`}>
         <Form.Label>Bild-URL (valfritt)</Form.Label>
         <Form.Control
-          className={styles['input']}
+          className='input'
           type='text'
           value={imageURL}
           onChange={(e) => setImageURL(e.target.value)}
