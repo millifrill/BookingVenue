@@ -103,6 +103,15 @@ p {
   box-shadow: 0 2px 6px 0 var(--color-shadow);
 }
 
+.select {
+  --field-padding: 12px 41px 12px 17px;
+
+  background-image: url('../../assets/icons/chevron.svg');
+  background-repeat: no-repeat;
+  background-position: right 17px center;
+  background-size: 16px 16px;
+}
+
 .error-message {
   margin: 0;
   color: var(--color-danger);

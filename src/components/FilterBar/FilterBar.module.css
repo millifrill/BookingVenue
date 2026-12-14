@@ -21,15 +21,6 @@
   text-transform: none;
 }
 
-.select {
-  --field-padding: 12px 41px 12px 17px;
-
-  background-image: url('../../assets/icons/chevron.svg');
-  background-repeat: no-repeat;
-  background-position: right 17px center;
-  background-size: 16px 16px;
-}
-
 .stepper {
   --field-padding: 6px 7px;
 
