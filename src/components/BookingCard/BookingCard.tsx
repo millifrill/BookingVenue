@@ -2,9 +2,12 @@ import { Calendar, Clock, Pencil, Trash } from 'react-bootstrap-icons';
 import { formatBookingDate, formatBookingTime } from '../../utils/formatDate';
 import styles from './BookingCard.module.css';
 import { Button, Modal } from 'react-bootstrap';
-import { useState } from 'react';
-import UpdateBookingForm from '../UpdateBookingForm/UpdateBookingForm';
+import { lazy, Suspense, useState } from 'react';
 import type { FoundBooking } from '../../types/Booking';
+
+const UPDATEBOOKINGFORM = lazy(
+  () => import('../UpdateBookingForm/UpdateBookingForm'),
+);
 
 export default function BookingCard({
   booking,
@@ -77,11 +80,13 @@ export default function BookingCard({
           <Modal.Title as='h3'>Ändra bokning</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <UpdateBookingForm
-            startTime={booking.startTime}
-            endTime={booking.endTime}
-            onSave={handleUpdate}
-          />
+          <Suspense fallback={<p>Laddar...</p>}>
+            <UPDATEBOOKINGFORM
+              startTime={booking.startTime}
+              endTime={booking.endTime}
+              onSave={handleUpdate}
+            />
+          </Suspense>
         </Modal.Body>
       </Modal>
     </article>

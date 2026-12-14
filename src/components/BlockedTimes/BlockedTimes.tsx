@@ -1,8 +1,11 @@
 import { Button, Modal } from 'react-bootstrap';
 import { CalendarX } from 'react-bootstrap-icons';
 import type { Venue } from '../../types/Venue';
-import { useState } from 'react';
-import AddBlockedTimeForm from '../AddBlockedTimeForm/AddBlockedTimeForm';
+import { useState, lazy, Suspense } from 'react';
+
+const ADDBLOCKEDTIMEFORM = lazy(
+  () => import('../AddBlockedTimeForm/AddBlockedTimeForm'),
+);
 
 export default function BlockedTimes({ venue }: { venue: Venue }) {
   const [showModal, setShowModal] = useState(false);
@@ -30,7 +33,9 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
           <Modal.Title>Blockeringar</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <AddBlockedTimeForm venueId={venue.venueId} />
+          <Suspense fallback={<p>Laddar...</p>}>
+            <ADDBLOCKEDTIMEFORM venueId={venue.venueId} />
+          </Suspense>
         </Modal.Body>
       </Modal>
     </>

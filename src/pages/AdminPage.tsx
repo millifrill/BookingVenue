@@ -1,12 +1,13 @@
 import { Button, Alert, Modal } from 'react-bootstrap';
 import { Navigate } from 'react-router-dom';
 import { useAdminAuth } from '../context/AdminContext/useAdminContext';
-import AddVenue from '../components/AddVenue/AddVenue';
+import AdminVenueCard from '../components/AdminVenueCard/AdminVenueCard';
 import { useVenueContext } from '../context/VenueContext/useVenueContext';
 import styles from './AdminPage.module.css';
-import AdminVenueCard from '../components/AdminVenueCard/AdminVenueCard';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { PlusLg } from 'react-bootstrap-icons';
+
+const ADDVENUE = lazy(() => import('../components/AddVenue/AddVenue'));
 
 export default function AdminPage() {
   const { isLoggedIn, setIsLoggedIn, setToken } = useAdminAuth();
@@ -64,7 +65,9 @@ export default function AdminPage() {
             <Modal.Title>Lägg till lokal</Modal.Title>
           </Modal.Header>
           <Modal.Body>
-            <AddVenue />
+            <Suspense fallback={<p>Laddar...</p>}>
+              <ADDVENUE />
+            </Suspense>
           </Modal.Body>
         </Modal>
       </section>
