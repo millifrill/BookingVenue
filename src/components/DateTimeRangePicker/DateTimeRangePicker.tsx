@@ -1,6 +1,6 @@
 import { Form } from 'react-bootstrap';
 import { HOURS } from '../../utils/constants';
-import styles from '../FilterBar/FilterBar.module.css';
+import styles from '../DateTimeRangePicker/DateTimeRangePicker.module.css';
 import { todayIso } from '../../utils/formatDate';
 
 export type DateTimeRangePickerValue = {
