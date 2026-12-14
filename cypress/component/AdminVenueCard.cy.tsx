@@ -3,6 +3,7 @@ import type { Venue } from '../../src/types/Venue';
 import { faker } from '@faker-js/faker';
 import { AdminAuthContext } from '../../src/context/AdminContext/useAdminContext';
 import { VenueContext } from '../../src/context/VenueContext/useVenueContext';
+import { imageSrc } from '../../src/utils/imageSrc';
 
 const fakeVenue = (): Venue => ({
   venueId: faker.number.int({ min: 1, max: 1000 }),
@@ -53,7 +54,7 @@ describe('AdminVenueCard', () => {
   });
   it('displays correct venue information', () => {
     cy.getByRole('img', { name: venue.name })
-      .should('have.attr', 'src', venue.imageURL)
+      .should('have.attr', 'src', imageSrc(fakeVenue().imageURL, 'medium'))
       .and('be.visible');
     cy.getByRole('heading', { name: venue.name }).should('be.visible');
     cy.contains(
