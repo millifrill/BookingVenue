@@ -1,9 +1,4 @@
-export function imageSrc(
-  url: string,
-  size:
-    | 'medium'
-    | 'landscape'
-) {
+export function imageSrc(url: string, size: 'medium' | 'landscape') {
   if (!url.includes('images.pexels.com')) return url;
 
   switch (size) {

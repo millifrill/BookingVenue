@@ -14,6 +14,7 @@ function VenueCard({ venue }: { venue: Venue }) {
         className={styles['venue-img']}
         src={imageSrc(venue.imageURL, 'medium')}
         alt={venue.name}
+        loading='lazy'
       />
       <Card.Body>
         <Card.Title as={'h3'}>{venue.name}</Card.Title>
