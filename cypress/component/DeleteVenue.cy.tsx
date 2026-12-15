@@ -48,7 +48,7 @@ const mountDeleteVenue = () => {
 };
 
 const clickDelete = () => {
-  cy.getByRole('button', { name: 'Ta bort' }).click();
+  cy.getByRole('button', { name: `Ta bort ${venue.name}` }).click();
 };
 
 describe('DeleteVenue', () => {
@@ -57,7 +57,9 @@ describe('DeleteVenue', () => {
   });
 
   it('shows delete button', () => {
-    cy.getByRole('button', { name: 'Ta bort' }).should('be.visible');
+    cy.getByRole('button', { name: `Ta bort ${venue.name}` }).should(
+      'be.visible',
+    );
   });
 
   it('removes and alerts about venue when button is clicked as active admin', () => {

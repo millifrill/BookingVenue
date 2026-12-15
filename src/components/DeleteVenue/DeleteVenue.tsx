@@ -59,6 +59,7 @@ export default function DeleteVenue({ venue }: { venue: Venue }) {
     <div>
       {venue && (
         <Button
+          aria-label={`Ta bort ${venue.name}`}
           variant={'outline-danger'}
           onClick={handleDelete}>
           <Trash /> Ta bort
