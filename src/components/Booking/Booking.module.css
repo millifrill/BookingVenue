@@ -9,11 +9,6 @@
   gap: var(--space-4);
 }
 
-.time-row {
-  display: flex;
-  gap: var(--space-4);
-}
-
 .summary {
   display: flex;
   align-items: center;

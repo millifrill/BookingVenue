@@ -1,7 +1,7 @@
 import { Form } from 'react-bootstrap';
 import { HOURS } from '../../utils/constants';
 import styles from '../DateTimeRangePicker/DateTimeRangePicker.module.css';
-import { todayIso } from '../../utils/formatDate';
+import { todayDateIso } from '../../utils/formatDate';
 
 export type DateTimeRangePickerValue = {
   date: string;
@@ -49,12 +49,12 @@ export default function DateTimeRangePicker({
           data-cy='date'
           className='form-field-control'
           type='date'
-          min={todayIso()}
+          min={todayDateIso()}
           value={value.date}
           onChange={handleDateChange}
         />
       </Form.Group>
-      <div className={styles['group']}>
+      <div className={`${styles['group']} ${styles['time-row']}`}>
         <Form.Group
           className='form-field'
           controlId='timeFrom'>
