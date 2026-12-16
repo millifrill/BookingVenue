@@ -11,9 +11,9 @@ const openVenuePage = () => {
 };
 
 const fillBooking = (date: string, from: string, to: string) => {
-  cy.get('#bookingDate').type(date);
-  cy.get('#bookingFrom').select(from);
-  cy.get('#bookingTo').select(to);
+  cy.get("[data-cy='date']").type(date);
+  cy.getByRole('combobox', { name: 'Från' }).select(from);
+  cy.getByRole('combobox', { name: 'Till' }).select(to);
   cy.contains('button', 'Boka').click();
 };
 
