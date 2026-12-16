@@ -30,10 +30,11 @@ services:
       DATABASE_URL: ${PGURI}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}
+
   frontend:
     build: .
     restart: unless-stopped
     depends_on:
-      backend:
+      - backend
     ports:
       - '80:80'
