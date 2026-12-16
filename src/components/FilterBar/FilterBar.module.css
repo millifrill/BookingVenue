@@ -1,12 +1,17 @@
 .filter-bar {
   display: flex;
   gap: var(--space-4);
-  margin: 0 var(--space-6);
+  margin: var(--space-6) var(--space-6) 0;
   padding: 21px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 28px;
   box-shadow: 0 8px 24px 0 #1c1b1a14;
+
+  @media (width <= 768px) {
+    flex-direction: column;
+    margin: var(--space-4) var(--space-4) 0;
+  }
 }
 
 .group {
@@ -69,11 +74,4 @@
   font-size: 1rem;
   line-height: 24px;
   color: var(--color-ink);
-}
-
-@media (width <= 768px) {
-  .filter-bar {
-    flex-direction: column;
-    margin: 0 var(--space-4);
-  }
 }
