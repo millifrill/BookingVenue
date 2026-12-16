@@ -1,7 +1,7 @@
 import DateTimeFilter, {
   DateTimeRangePickerValue,
 } from '../../src/components/DateTimeRangePicker/DateTimeRangePicker';
-import { todayIso } from '../../src/utils/formatDate';
+import { todayDateIso } from '../../src/utils/formatDate';
 
 const mountFilter = (value: DateTimeRangePickerValue) => {
   const onChange = cy.stub().as('onChange');
@@ -39,7 +39,7 @@ describe('DateTimeRangePicker', () => {
   it('sets the min date of the date input to today', () => {
     mountFilter({ date: '', from: '', to: '' });
 
-    cy.get("[data-cy='date']").should('have.attr', 'min', todayIso());
+    cy.get("[data-cy='date']").should('have.attr', 'min', todayDateIso());
   });
 
   it('calls onChange with the selected date when a date is chosen', () => {

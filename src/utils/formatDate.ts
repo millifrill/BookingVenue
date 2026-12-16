@@ -15,7 +15,7 @@ export function formatTime(startTime: string, endTime: string): string {
   return `${formatClock(startTime)}–${formatClock(endTime)}`;
 }
 
-export function todayIso(): string {
+export function todayDateIso(): string {
   const now = new Date();
   const month = String(now.getMonth() + 1).padStart(2, '0');
   const day = String(now.getDate()).padStart(2, '0');
