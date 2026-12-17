@@ -21,7 +21,12 @@ export const LOGGED_OUT_MESSAGE = 'Du är inte längre inloggad, logga in igen';
 
 export const LOCALE = 'sv-SE';
 
-export const HOURS = Array.from(
-  { length: 16 },
+export const HOURS_FROM = Array.from(
+  { length: 17 },
+  (_, i) => `${String(i + 6).padStart(2, '0')}:00`,
+);
+
+export const HOURS_TO = Array.from(
+  { length: 17 },
   (_, i) => `${String(i + 7).padStart(2, '0')}:00`,
 );
