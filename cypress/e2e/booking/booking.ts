@@ -11,9 +11,9 @@ Given('I am on the page of the venue {string}', (venueName: string) => {
 When(
   'I choose a date next week from {string} to {string}',
   (from: string, to: string) => {
-    cy.get('#bookingDate').type(nextWeekIso());
-    cy.get('#bookingFrom').select(from);
-    cy.get('#bookingTo').select(to);
+    cy.get("[data-cy='date']").type(nextWeekIso());
+    cy.getByRole('combobox', { name: 'Från' }).select(from);
+    cy.getByRole('combobox', { name: 'Till' }).select(to);
     cy.contains('button', 'Boka').click();
   },
 );

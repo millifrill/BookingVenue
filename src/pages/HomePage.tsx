@@ -10,9 +10,9 @@ import { filterByCity } from '../utils/filterByCity';
 import { filterByArea } from '../utils/filterByArea';
 import { filterByCapacity } from '../utils/filterByCapacity';
 import { getCities } from '../utils/getCities';
-import DateTimeFilter, {
-  type DateTimeFilterValue,
-} from '../components/DateTimeFilter/DateTimeFilter';
+import DateTimeRangePicker, {
+  type DateTimeRangePickerValue,
+} from '../components/DateTimeRangePicker/DateTimeRangePicker';
 import { filterByAvailability } from '../utils/filterByAvailability';
 import axios from 'axios';
 import { API_URL } from '../utils/constants';
@@ -26,7 +26,7 @@ function HomePage() {
   const [availableVenueIds, setAvailableVenueIds] = useState<number[] | null>(
     null,
   );
-  const [dateTime, setDateTime] = useState<DateTimeFilterValue>({
+  const [dateTime, setDateTime] = useState<DateTimeRangePickerValue>({
     date: '',
     from: '',
     to: '',
@@ -89,7 +89,7 @@ function HomePage() {
           value={capacity}
           onChange={setCapacity}
         />
-        <DateTimeFilter
+        <DateTimeRangePicker
           value={dateTime}
           onChange={setDateTime}
         />

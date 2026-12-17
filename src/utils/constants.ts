@@ -2,7 +2,6 @@ export const API_URL =
   import.meta.env?.VITE_API_URL ?? 'http://localhost:3000/api';
 
 export const SELECT_TIME_MESSAGE = 'Välj datum och tid';
-export const END_BEFORE_START_MESSAGE = 'Sluttiden måste vara efter starttiden';
 export const PAST_MESSAGE = 'Du kan inte boka en tid som redan har passerat';
 export const NAME_MESSAGE = 'Ange för- och efternamn';
 export const FAILED_MESSAGE = 'Något gick fel, försök igen';

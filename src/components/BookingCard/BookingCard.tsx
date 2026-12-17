@@ -1,9 +1,9 @@
-import { Calendar, Clock, Pencil, Trash } from 'react-bootstrap-icons';
-import { formatBookingDate, formatBookingTime } from '../../utils/formatDate';
+import { Pencil, Trash } from 'react-bootstrap-icons';
 import styles from './BookingCard.module.css';
 import { Button, Modal } from 'react-bootstrap';
 import { lazy, Suspense, useState } from 'react';
 import type { FoundBooking } from '../../types/Booking';
+import EventDateTime from '../EventDateTime/EventDateTime';
 
 const UPDATEBOOKINGFORM = lazy(
   () => import('../UpdateBookingForm/UpdateBookingForm'),
@@ -44,14 +44,10 @@ export default function BookingCard({
         <p className={styles['booking-number']}># {booking.bookingId}</p>
         <h3 className={styles['booking-venue']}>{booking.venueName}</h3>
         <div className={styles['booking-meta']}>
-          <span>
-            <Calendar size={18} />
-            {formatBookingDate(booking.startTime)}
-          </span>
-          <span>
-            <Clock size={18} />
-            {formatBookingTime(booking.startTime, booking.endTime)}
-          </span>
+          <EventDateTime
+            startTime={booking.startTime}
+            endTime={booking.endTime}
+          />
           <div
             className={styles['btn-group']}
             role='group'

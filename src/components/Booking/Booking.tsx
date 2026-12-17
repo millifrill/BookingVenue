@@ -9,17 +9,23 @@ import {
   NAME_MESSAGE,
   FAILED_MESSAGE,
   ALREADY_BOOKED_MESSAGE,
-  HOURS,
   API_URL,
 } from '../../utils/constants';
-import { formatLongDate, todayIso } from '../../utils/formatDate';
+import { formatLongDate } from '../../utils/formatDate';
 import styles from './Booking.module.css';
 import { validateBookingTime } from '../../utils/validateBookingTime';
+import DateTimeRangePicker, {
+  type DateTimeRangePickerValue,
+} from '../DateTimeRangePicker/DateTimeRangePicker';
 
 export default function Booking({ venue }: { venue: Venue }) {
-  const [date, setDate] = useState('');
-  const [from, setFrom] = useState('');
-  const [to, setTo] = useState('');
+  const [dateTime, setDateTime] = useState<DateTimeRangePickerValue>({
+    date: '',
+    from: '',
+    to: '',
+  });
+  const startTime = `${dateTime.date}T${dateTime.from}:00`;
+  const endTime = `${dateTime.date}T${dateTime.to}:00`;
   const [timeError, setTimeError] = useState<string | null>(null);
   const [showModal, setShowModal] = useState(false);
   const [firstName, setFirstName] = useState('');
@@ -28,7 +34,11 @@ export default function Booking({ venue }: { venue: Venue }) {
   const [bookingId, setBookingId] = useState<string | null>(null);
 
   function handleBook() {
-    const validateBookingTimeMessage = validateBookingTime(date, from, to);
+    const validateBookingTimeMessage = validateBookingTime(
+      dateTime.date,
+      dateTime.from,
+      dateTime.to,
+    );
     setTimeError(validateBookingTimeMessage);
     if (validateBookingTimeMessage !== null) return;
     setShowModal(true);
@@ -39,9 +49,11 @@ export default function Booking({ venue }: { venue: Venue }) {
     setNameError(null);
     if (bookingId) {
       setBookingId(null);
-      setDate('');
-      setFrom('');
-      setTo('');
+      setDateTime({
+        date: '',
+        from: '',
+        to: '',
+      });
       setFirstName('');
       setLastName('');
     }
@@ -63,8 +75,8 @@ export default function Booking({ venue }: { venue: Venue }) {
           venueId: venue.venueId,
           firstName: firstName.trim(),
           lastName: lastName.trim(),
-          startTime: `${date} ${from}:00`,
-          endTime: `${date} ${to}:00`,
+          startTime: startTime,
+          endTime: endTime,
         },
       );
       setBookingId(res.data.bookingId);
@@ -78,56 +90,11 @@ export default function Booking({ venue }: { venue: Venue }) {
   return (
     <aside className={styles['booking']}>
       <h2>Boka</h2>
-      <Form.Group
-        className={styles['field']}
-        controlId='bookingDate'>
-        <Form.Label>Datum</Form.Label>
-        <Form.Control
-          className={styles['input']}
-          type='date'
-          min={todayIso()}
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-        />
-      </Form.Group>
-      <div className={styles['time-row']}>
-        <Form.Group
-          className={styles['field']}
-          controlId='bookingFrom'>
-          <Form.Label>Från</Form.Label>
-          <Form.Select
-            className={styles['input']}
-            value={from}
-            onChange={(e) => setFrom(e.target.value)}>
-            <option value=''>--:--</option>
-            {HOURS.map((hour) => (
-              <option
-                key={hour}
-                value={hour}>
-                {hour}
-              </option>
-            ))}
-          </Form.Select>
-        </Form.Group>
-        <Form.Group
-          className={styles['field']}
-          controlId='bookingTo'>
-          <Form.Label>Till</Form.Label>
-          <Form.Select
-            className={styles['input']}
-            value={to}
-            onChange={(e) => setTo(e.target.value)}>
-            <option value=''>--:--</option>
-            {HOURS.map((hour) => (
-              <option
-                key={hour}
-                value={hour}>
-                {hour}
-              </option>
-            ))}
-          </Form.Select>
-        </Form.Group>
-      </div>
+      <DateTimeRangePicker
+        value={dateTime}
+        onChange={setDateTime}
+      />
+
       {timeError && (
         <p
           className='error-message'
@@ -162,9 +129,11 @@ export default function Booking({ venue }: { venue: Venue }) {
             />
             <div>
               <p className={styles['summary-venue']}>{venue.name}</p>
-              <p className={styles['summary-date']}>{formatLongDate(date)}</p>
+              <p className={styles['summary-date']}>
+                {formatLongDate(dateTime.date)}
+              </p>
               <p className={styles['summary-time']}>
-                {from}–{to}
+                {dateTime.from}–{dateTime.to}
               </p>
             </div>
           </div>
@@ -188,22 +157,22 @@ export default function Booking({ venue }: { venue: Venue }) {
               onSubmit={handleConfirm}
               noValidate>
               <Form.Group
-                className={styles['field']}
+                className='field'
                 controlId='firstName'>
                 <Form.Label>Förnamn</Form.Label>
                 <Form.Control
-                  className={styles['input']}
+                  className='input'
                   type='text'
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                 />
               </Form.Group>
               <Form.Group
-                className={styles['field']}
+                className='field'
                 controlId='lastName'>
                 <Form.Label>Efternamn</Form.Label>
                 <Form.Control
-                  className={styles['input']}
+                  className='input'
                   type='text'
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
