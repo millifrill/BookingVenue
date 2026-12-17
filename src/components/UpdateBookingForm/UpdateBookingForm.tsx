@@ -35,8 +35,8 @@ export default function UpdateBookingForm({
     setTimeError(validateBookingTimeMessage);
     if (validateBookingTimeMessage !== null) return;
     onSave(
-      `${dateTime.date} ${dateTime.from}:00`,
-      `${dateTime.date} ${dateTime.to}:00`,
+      `${dateTime.date}T${dateTime.from}:00`,
+      `${dateTime.date}T${dateTime.to}:00`,
     );
   }
 
