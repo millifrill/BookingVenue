@@ -29,8 +29,8 @@ describe('UpdateBookingForm', () => {
     cy.getByRole('button', { name: 'Spara' }).click();
     cy.get('@onSave').should(
       'have.been.calledOnceWith',
-      '2026-12-24 12:00:00',
-      '2026-12-24 20:00:00',
+      '2026-12-24T12:00:00',
+      '2026-12-24T20:00:00',
     );
   });
 });
