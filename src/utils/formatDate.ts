@@ -22,6 +22,12 @@ export function todayDateIso(): string {
   return `${now.getFullYear()}-${month}-${day}`;
 }
 
+export function todayTimeIso(): string {
+  const now = new Date();
+  const time = String(now.getHours()).padStart(2, '0');
+  return `${time}:00`;
+}
+
 export function formatShortDate(startTime: string): string {
   const formattedDate = new Date(startTime).toLocaleDateString(LOCALE, {
     weekday: 'short',
