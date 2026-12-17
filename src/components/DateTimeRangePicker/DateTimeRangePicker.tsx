@@ -1,5 +1,5 @@
 import { Form } from 'react-bootstrap';
-import { HOURS } from '../../utils/constants';
+import { HOURS_FROM, HOURS_TO } from '../../utils/constants';
 import styles from '../DateTimeRangePicker/DateTimeRangePicker.module.css';
 import { todayDateIso, todayTimeIso } from '../../utils/formatDate';
 
@@ -65,7 +65,7 @@ export default function DateTimeRangePicker({
             onChange={handleFromChange}
             disabled={!value.date}>
             <option value=''>--:--</option>
-            {HOURS.map((hour) => (
+            {HOURS_FROM.map((hour) => (
               <option
                 key={hour}
                 value={hour}
@@ -88,7 +88,7 @@ export default function DateTimeRangePicker({
             onChange={handleToChange}
             disabled={!value.date}>
             <option value=''>--:--</option>
-            {HOURS.map((hour) => (
+            {HOURS_TO.map((hour) => (
               <option
                 key={hour}
                 value={hour}
