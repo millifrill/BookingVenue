@@ -1,4 +1,4 @@
-import DateTimeFilter, {
+import DateTimeRangePicker, {
   DateTimeRangePickerValue,
 } from '../../src/components/DateTimeRangePicker/DateTimeRangePicker';
 import { todayDateIso } from '../../src/utils/formatDate';
@@ -6,7 +6,7 @@ import { todayDateIso } from '../../src/utils/formatDate';
 const mountFilter = (value: DateTimeRangePickerValue) => {
   const onChange = cy.stub().as('onChange');
   cy.mount(
-    <DateTimeFilter
+    <DateTimeRangePicker
       value={value}
       onChange={onChange}
     />,
