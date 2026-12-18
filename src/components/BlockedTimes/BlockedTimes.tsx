@@ -4,7 +4,6 @@ import { CalendarX, PlusLg } from 'react-bootstrap-icons';
 import type { Venue } from '../../types/Venue';
 import { useCallback, useEffect, useState, lazy, Suspense } from 'react';
 import BlockedTimeList from '../BlockedTimeList/BlockedTimeList';
-import AddBlockedTimeForm from '../AddBlockedTimeForm/AddBlockedTimeForm';
 import { API_URL } from '../../utils/constants';
 import type { BlockedTime } from '../../types/BlockedTime';
 import { useAdminAuth } from '../../context/AdminContext/useAdminContext';
@@ -72,11 +71,13 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
         </Modal.Header>
         <Modal.Body>
           {showAddBlockingForm === true ? (
-            <AddBlockedTimeForm
-              venueId={venue.venueId}
-              setShowAddBlockingForm={setShowAddBlockingForm}
-              reloadBlockings={reloadBlockings}
-            />
+            <Suspense fallback={<p>Laddar...</p>}>
+              <ADDBLOCKEDTIMEFORM
+                venueId={venue.venueId}
+                setShowAddBlockingForm={setShowAddBlockingForm}
+                reloadBlockings={reloadBlockings}
+              />
+            </Suspense>
           ) : (
             <>
               <Button
@@ -91,13 +92,6 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
               />
             </>
           )}
-          <Suspense fallback={<p>Laddar...</p>}>
-            <ADDBLOCKEDTIMEFORM
-              venueId={venue.venueId}
-              setShowAddBlockingForm={setShowAddBlockingForm}
-              reloadBlockings={reloadBlockings}
-            />
-          </Suspense>
         </Modal.Body>
       </Modal>
     </>
