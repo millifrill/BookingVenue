@@ -4,7 +4,7 @@ import { CalendarX, PlusLg } from 'react-bootstrap-icons';
 import type { Venue } from '../../types/Venue';
 import { useCallback, useEffect, useState, lazy, Suspense } from 'react';
 import BlockedTimeList from '../BlockedTimeList/BlockedTimeList';
-import { API_URL } from '../../utils/constants';
+import { API_URL, LOGGED_OUT_MESSAGE } from '../../utils/constants';
 import type { BlockedTime } from '../../types/BlockedTime';
 import { useAdminAuth } from '../../context/AdminContext/useAdminContext';
 import styles from '../BlockedTimes/BlockedTimes.module.css';
@@ -14,7 +14,7 @@ const ADDBLOCKEDTIMEFORM = lazy(
 );
 
 export default function BlockedTimes({ venue }: { venue: Venue }) {
-  const { token } = useAdminAuth();
+  const { token, setToken, setIsLoggedIn } = useAdminAuth();
   const [showModal, setShowModal] = useState(false);
   const [allBlockings, setAllBlockings] = useState<BlockedTime[]>([]);
   const [showAddBlockingForm, setShowAddBlockingForm] = useState(false);
@@ -42,12 +42,21 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
         );
         setAllBlockings(res.data);
       } catch (error) {
+        if (
+          axios.isAxiosError(error) &&
+          (error.response?.status === 401 || error.response?.status === 403)
+        ) {
+          setToken(null);
+          setIsLoggedIn(false);
+          setErrorMsg(LOGGED_OUT_MESSAGE);
+          return;
+        }
         console.error('Failed to fetch blockings', error);
-        setErrorMsg('Misslyckades med att ladda blockeringarna');
+        setErrorMsg('Misslyckades med att hämta blockeringarna');
       }
     }
     getBlockedTimes();
-  }, [venue.venueId, token, reloadCount]);
+  }, [venue.venueId, token, setToken, setIsLoggedIn, reloadCount]);
 
   return (
     <>
@@ -77,6 +86,8 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
               <ADDBLOCKEDTIMEFORM
                 venueId={venue.venueId}
                 setShowAddBlockingForm={setShowAddBlockingForm}
+                errorMsg={errorMsg}
+                setErrorMsg={setErrorMsg}
                 setSuccessMsg={setSuccessMsg}
                 reloadBlockings={reloadBlockings}
               />

@@ -6,7 +6,6 @@ import DateTimeRangePicker, {
 import styles from '../AddBlockedTimeForm/AddBlockedTimeForm.module.css';
 import {
   API_URL,
-  FAILED_MESSAGE,
   LOGGED_OUT_MESSAGE,
   SELECT_TIME_MESSAGE,
 } from '../../utils/constants';
@@ -17,14 +16,18 @@ export default function AddBlockedTimeForm({
   venueId,
   setShowAddBlockingForm,
   setSuccessMsg,
+  errorMsg,
+  setErrorMsg,
   reloadBlockings,
 }: {
   venueId: number;
+  errorMsg: string | null;
   setShowAddBlockingForm: (value: boolean) => void;
   setSuccessMsg: (value: string | null) => void;
+  setErrorMsg: (value: string | null) => void;
   reloadBlockings: () => void;
 }) {
-  const { token } = useAdminAuth();
+  const { token, setToken, setIsLoggedIn } = useAdminAuth();
   const [dateTime, setDateTime] = useState<DateTimeRangePickerValue>({
     date: '',
     from: '',
@@ -33,7 +36,6 @@ export default function AddBlockedTimeForm({
   const [reason, setReason] = useState<string>('');
   const [reasonErrorMsg, setReasonErrorMsg] = useState<string | null>(null);
   const [dateTimeErrorMsg, setDateTimeErrorMsg] = useState<string | null>(null);
-  const [addError, setAddError] = useState<string | null>(null);
   const startTime = `${dateTime.date}T${dateTime.from}:00`;
   const endTime = `${dateTime.date}T${dateTime.to}:00`;
 
@@ -41,8 +43,9 @@ export default function AddBlockedTimeForm({
     e.preventDefault();
     setReasonErrorMsg(null);
     setDateTimeErrorMsg(null);
-    setAddError(null);
+    setErrorMsg(null);
     setSuccessMsg(null);
+
     if (reason.trim() === '') {
       setReasonErrorMsg('Du behöver ange en anledning');
       return;
@@ -68,10 +71,19 @@ export default function AddBlockedTimeForm({
         axios.isAxiosError(error) &&
         (error.response?.status === 401 || error.response?.status === 403)
       ) {
-        setAddError(LOGGED_OUT_MESSAGE);
+        setToken(null);
+        setIsLoggedIn(false);
+        setErrorMsg(LOGGED_OUT_MESSAGE);
         return;
       }
-      setAddError(FAILED_MESSAGE);
+      if (axios.isAxiosError(error) && error.response?.status === 409) {
+        setErrorMsg(
+          'Lokalen har redan en bokning eller blockering och kan inte blockeras',
+        );
+        return;
+      }
+      console.error('Failed to add blocking', error);
+      setErrorMsg('Misslyckades med att lägga till blockeringen');
     }
   }
 
@@ -96,7 +108,7 @@ export default function AddBlockedTimeForm({
       />
       {reasonErrorMsg && <p className='error-message'>{reasonErrorMsg}</p>}
       {dateTimeErrorMsg && <p className='error-message'>{dateTimeErrorMsg}</p>}
-      {addError && <p className='error-message'>{addError}</p>}
+      {errorMsg && <p className='error-message'>{errorMsg}</p>}
       <Button
         className='w-100'
         type='submit'

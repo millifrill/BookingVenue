@@ -5,7 +5,7 @@ import Collapse from 'react-bootstrap/Collapse';
 import type { BlockedTime } from '../../types/BlockedTime';
 import { ChevronDown, Trash } from 'react-bootstrap-icons';
 import type { Venue } from '../../types/Venue';
-import { API_URL, FAILED_MESSAGE } from '../../utils/constants';
+import { API_URL, LOGGED_OUT_MESSAGE } from '../../utils/constants';
 import axios from 'axios';
 import { useAdminAuth } from '../../context/AdminContext/useAdminContext';
 import EventDateTime from '../EventDateTime/EventDateTime';
@@ -27,7 +27,7 @@ export default function BlockedTimeList({
   setSuccessMsg: (value: string | null) => void;
   reloadBlockings: () => void;
 }) {
-  const { token } = useAdminAuth();
+  const { token, setToken, setIsLoggedIn } = useAdminAuth();
   const [isExpanded, setIsExpanded] = useState(true);
 
   async function deleteBlockedTime(blockedTimeId: number) {
@@ -35,15 +35,23 @@ export default function BlockedTimeList({
     setSuccessMsg(null);
 
     try {
-      await axios.delete<BlockedTime>(
-        `${API_URL}/blocked-time/${blockedTimeId}`,
-        { headers: { Authorization: `Bearer ${token}` } },
-      );
-      setSuccessMsg(`Blockeringen för ${venue.name} har tagits bort.`);
+      await axios.delete(`${API_URL}/blocked-time/${blockedTimeId}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      setSuccessMsg('Blockeringen har tagits bort');
       reloadBlockings();
     } catch (error) {
-      console.error(error);
-      setErrorMsg(FAILED_MESSAGE);
+      if (
+        axios.isAxiosError(error) &&
+        (error.response?.status === 401 || error.response?.status === 403)
+      ) {
+        setToken(null);
+        setIsLoggedIn(false);
+        setErrorMsg(LOGGED_OUT_MESSAGE);
+        return;
+      }
+      console.error('Failed to delete blocking', error);
+      setErrorMsg('Misslyckades med att ta bort blockeringen');
     }
   }
 
