@@ -184,23 +184,20 @@ export const createVenue = async (
   const hasDescription = description !== undefined && description !== '';
   const hasImage = imageURL !== undefined && imageURL !== '';
 
-  const sqlQuery = `INSERT INTO Venue(cityId, name, street, postalNumber, description, space, capacity, pricePerHour, imageURL)
-   VALUES ($1,$2,$3,$4, ${hasDescription ? '$5' : 'DEFAULT'}, ${hasDescription ? '$6' : '$5'},${hasDescription ? '$7' : '$6'},${hasDescription ? '$8' : '$7'}, ${hasImage ? `${hasDescription ? '$9' : '$8'}` : 'DEFAULT'})`;
-
-  const sqlValues = [cityId, name, street, postalNumber];
-
-  if (hasDescription) {
-    sqlValues.push(description);
-  }
-
-  sqlValues.push(space, capacity, pricePerHour);
-
-  if (hasImage) {
-    sqlValues.push(imageURL);
-  }
-
   try {
-    await pgDatabase.query<Venue>(sqlQuery, sqlValues);
+    await prisma.venue.create({
+      data: {
+        cityId,
+        name,
+        street,
+        postalNumber,
+        space,
+        capacity,
+        pricePerHour,
+        ...(hasDescription ? { description } : {}),
+        ...(hasImage ? { imageURL } : {}),
+      },
+    });
     res.status(201).json({
       message: 'Venue created successfully',
       success: true,
