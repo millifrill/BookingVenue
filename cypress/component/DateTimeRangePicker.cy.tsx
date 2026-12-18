@@ -140,4 +140,21 @@ describe('DateTimeRangePicker', () => {
       .find('option[value="11:00"]')
       .should('be.enabled');
   });
+
+  it('shows 06:00-22:00 in the from select and 07:00-23:00 in the to select', () => {
+    mountFilter({ date: '2026-12-30', from: '', to: '' });
+
+    cy.getByRole('combobox', { name: 'Från' })
+      .find('option[value="06:00"]')
+      .should('exist');
+    cy.getByRole('combobox', { name: 'Från' })
+      .find('option[value="23:00"]')
+      .should('not.exist');
+    cy.getByRole('combobox', { name: 'Till' })
+      .find('option[value="06:00"]')
+      .should('not.exist');
+    cy.getByRole('combobox', { name: 'Till' })
+      .find('option[value="23:00"]')
+      .should('exist');
+  });
 });
