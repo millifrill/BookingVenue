@@ -47,7 +47,13 @@ export default function AddVenue() {
         cities={getCities(allVenues)}
         onAdd={handleAdd}
       />
-      {message && <p role='status'>{message}</p>}
+      {message && (
+        <p
+          className='success-message'
+          role='status'>
+          {message}
+        </p>
+      )}
       {addError && (
         <p
           className='error-message'

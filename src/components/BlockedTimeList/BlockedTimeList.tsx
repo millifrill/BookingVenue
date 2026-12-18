@@ -15,28 +15,31 @@ export default function BlockedTimeList({
   venue,
   errorMsg,
   setErrorMsg,
+  successMsg,
+  setSuccessMsg,
   reloadBlockings,
 }: {
   allBlockings: BlockedTime[];
   venue: Venue;
   errorMsg: string | null;
   setErrorMsg: (value: string | null) => void;
+  successMsg: string | null;
+  setSuccessMsg: (value: string | null) => void;
   reloadBlockings: () => void;
 }) {
   const { token } = useAdminAuth();
   const [isExpanded, setIsExpanded] = useState(true);
-  const [cancelMsg, setCancelMsg] = useState<string | null>(null);
 
   async function deleteBlockedTime(blockedTimeId: number) {
     setErrorMsg(null);
-    setCancelMsg(null);
+    setSuccessMsg(null);
 
     try {
       await axios.delete<BlockedTime>(
         `${API_URL}/blocked-time/${blockedTimeId}`,
         { headers: { Authorization: `Bearer ${token}` } },
       );
-      setCancelMsg(`Blockeringen för ${venue.name} har tagits bort.`);
+      setSuccessMsg(`Blockeringen för ${venue.name} har tagits bort.`);
       reloadBlockings();
     } catch (error) {
       console.error(error);
@@ -46,11 +49,11 @@ export default function BlockedTimeList({
 
   return (
     <>
-      {cancelMsg && (
+      {successMsg && (
         <p
           className='success-message'
           role='status'>
-          {cancelMsg}
+          {successMsg}
         </p>
       )}
       {allBlockings.length === 0 ? (

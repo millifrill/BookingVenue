@@ -16,40 +16,39 @@ import { useAdminAuth } from '../../context/AdminContext/useAdminContext';
 export default function AddBlockedTimeForm({
   venueId,
   setShowAddBlockingForm,
+  setSuccessMsg,
   reloadBlockings,
 }: {
   venueId: number;
   setShowAddBlockingForm: (value: boolean) => void;
+  setSuccessMsg: (value: string | null) => void;
   reloadBlockings: () => void;
 }) {
-  const [reason, setReason] = useState<string>('');
   const { token } = useAdminAuth();
   const [dateTime, setDateTime] = useState<DateTimeRangePickerValue>({
     date: '',
     from: '',
     to: '',
   });
-  const [reasonErrorMessage, setReasonErrorMessage] = useState<string | null>(
-    null,
-  );
-  const [dateTimeErrorMessage, setDateTimeErrorMessage] = useState<
-    string | null
-  >(null);
+  const [reason, setReason] = useState<string>('');
+  const [reasonErrorMsg, setReasonErrorMsg] = useState<string | null>(null);
+  const [dateTimeErrorMsg, setDateTimeErrorMsg] = useState<string | null>(null);
   const [addError, setAddError] = useState<string | null>(null);
   const startTime = `${dateTime.date}T${dateTime.from}:00`;
   const endTime = `${dateTime.date}T${dateTime.to}:00`;
 
   async function handleAddBlockedTime(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    setReasonErrorMessage(null);
-    setDateTimeErrorMessage(null);
+    setReasonErrorMsg(null);
+    setDateTimeErrorMsg(null);
     setAddError(null);
+    setSuccessMsg(null);
     if (reason.trim() === '') {
-      setReasonErrorMessage('Du behöver ange en anledning');
+      setReasonErrorMsg('Du behöver ange en anledning');
       return;
     }
     if (dateTime.date === '' || dateTime.from === '' || dateTime.to === '') {
-      setDateTimeErrorMessage(SELECT_TIME_MESSAGE);
+      setDateTimeErrorMsg(SELECT_TIME_MESSAGE);
       return;
     }
 
@@ -61,7 +60,7 @@ export default function AddBlockedTimeForm({
           headers: { Authorization: `Bearer ${token}` },
         },
       );
-      // setBlockedTimeAddedMessage('Blockeringen har lagts till');
+      setSuccessMsg('Blockeringen har lagts till');
       setShowAddBlockingForm(false);
       reloadBlockings();
     } catch (error) {
@@ -95,13 +94,9 @@ export default function AddBlockedTimeForm({
         value={dateTime}
         onChange={setDateTime}
       />
-      {reasonErrorMessage && (
-        <p className='error-message'>{reasonErrorMessage}</p>
-      )}
-      {dateTimeErrorMessage && (
-        <p className='error-message'>{dateTimeErrorMessage}</p>
-      )}
-      {addError && <p className={styles['error-message']}>{addError}</p>}
+      {reasonErrorMsg && <p className='error-message'>{reasonErrorMsg}</p>}
+      {dateTimeErrorMsg && <p className='error-message'>{dateTimeErrorMsg}</p>}
+      {addError && <p className='error-message'>{addError}</p>}
       <Button
         className='w-100'
         type='submit'

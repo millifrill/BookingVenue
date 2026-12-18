@@ -7,17 +7,19 @@ import BlockedTimeList from '../BlockedTimeList/BlockedTimeList';
 import { API_URL } from '../../utils/constants';
 import type { BlockedTime } from '../../types/BlockedTime';
 import { useAdminAuth } from '../../context/AdminContext/useAdminContext';
+import styles from '../BlockedTimes/BlockedTimes.module.css';
 
 const ADDBLOCKEDTIMEFORM = lazy(
   () => import('../AddBlockedTimeForm/AddBlockedTimeForm'),
 );
 
 export default function BlockedTimes({ venue }: { venue: Venue }) {
+  const { token } = useAdminAuth();
   const [showModal, setShowModal] = useState(false);
   const [allBlockings, setAllBlockings] = useState<BlockedTime[]>([]);
-  const { token } = useAdminAuth();
   const [showAddBlockingForm, setShowAddBlockingForm] = useState(false);
-  // const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [reloadCount, setReloadCount] = useState(0);
   const reloadBlockings = useCallback(
     () => setReloadCount((count) => count + 1),
@@ -31,7 +33,7 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
 
   useEffect(() => {
     async function getBlockedTimes() {
-      // setErrorMsg(null);
+      setErrorMsg(null);
 
       try {
         const res = await axios.get<BlockedTime[]>(
@@ -41,7 +43,7 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
         setAllBlockings(res.data);
       } catch (error) {
         console.error('Failed to fetch blockings', error);
-        // setErrorMsg('Misslyckades med att ladda blockeringarna');
+        setErrorMsg('Misslyckades med att ladda blockeringarna');
       }
     }
     getBlockedTimes();
@@ -75,6 +77,7 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
               <ADDBLOCKEDTIMEFORM
                 venueId={venue.venueId}
                 setShowAddBlockingForm={setShowAddBlockingForm}
+                setSuccessMsg={setSuccessMsg}
                 reloadBlockings={reloadBlockings}
               />
             </Suspense>
@@ -82,13 +85,18 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
             <>
               <Button
                 onClick={() => setShowAddBlockingForm(true)}
-                variant='outline-primary'
-                className='btn btn-outline'>
+                variant='outline'
+                className={styles['add-block-btn']}>
                 <PlusLg /> Lägg till blockering
               </Button>
               <BlockedTimeList
                 allBlockings={allBlockings}
                 venue={venue}
+                errorMsg={errorMsg}
+                setErrorMsg={setErrorMsg}
+                successMsg={successMsg}
+                setSuccessMsg={setSuccessMsg}
+                reloadBlockings={reloadBlockings}
               />
             </>
           )}
