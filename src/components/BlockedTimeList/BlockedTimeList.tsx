@@ -5,52 +5,100 @@ import Collapse from 'react-bootstrap/Collapse';
 import type { BlockedTime } from '../../types/BlockedTime';
 import { ChevronDown, Trash } from 'react-bootstrap-icons';
 import type { Venue } from '../../types/Venue';
+import { API_URL, FAILED_MESSAGE } from '../../utils/constants';
+import axios from 'axios';
+import { useAdminAuth } from '../../context/AdminContext/useAdminContext';
+import EventDateTime from '../EventDateTime/EventDateTime';
 
 export default function BlockedTimeList({
   allBlockings,
   venue,
+  errorMsg,
+  setErrorMsg,
+  reloadBlockings,
 }: {
   allBlockings: BlockedTime[];
   venue: Venue;
+  errorMsg: string | null;
+  setErrorMsg: (value: string | null) => void;
+  reloadBlockings: () => void;
 }) {
+  const { token } = useAdminAuth();
   const [isExpanded, setIsExpanded] = useState(true);
+  const [cancelMsg, setCancelMsg] = useState<string | null>(null);
 
-  function deleteBlockedTime() {}
+  async function deleteBlockedTime(blockedTimeId: number) {
+    setErrorMsg(null);
+    setCancelMsg(null);
+
+    try {
+      await axios.delete<BlockedTime>(
+        `${API_URL}/blocked-time/${blockedTimeId}`,
+        { headers: { Authorization: `Bearer ${token}` } },
+      );
+      setCancelMsg(`Blockeringen för ${venue.name} har tagits bort.`);
+      reloadBlockings();
+    } catch (error) {
+      console.error(error);
+      setErrorMsg(FAILED_MESSAGE);
+    }
+  }
 
   return (
     <>
+      {cancelMsg && (
+        <p
+          className='success-message'
+          role='status'>
+          {cancelMsg}
+        </p>
+      )}
       {allBlockings.length === 0 ? (
         <p>Det finns inga blockeringar för {venue.name}</p>
       ) : (
-        <ListGroup variant='flush'>
-          {allBlockings.map((blocking) => (
-            <ListGroup.Item>
-              <div>
-                <Collapse in={isExpanded}>
-                  <div id={`blocking-${blocking.blockedTimeId}`}>
-                    {blocking.startTime}-{blocking.endTime}
-                    {blocking.reason}
-                  </div>
-                </Collapse>
+        <>
+          {errorMsg && (
+            <p
+              className='error-message'
+              role='alert'>
+              {errorMsg}
+            </p>
+          )}
+
+          <ListGroup variant='flush'>
+            {allBlockings.map((blocking) => (
+              <ListGroup.Item>
                 <div>
+                  <div id={`blocking-${blocking.blockedTimeId}`}>
+                    <EventDateTime
+                      startTime={blocking.startTime}
+                      endTime={blocking.endTime}
+                    />
+                    <Button
+                      onClick={() => setIsExpanded(!isExpanded)}
+                      aria-controls={`blocking-${blocking.blockedTimeId}`}
+                      aria-expanded={isExpanded}
+                      variant='outline-primary'
+                      className='btn btn-outline'>
+                      <ChevronDown />
+                    </Button>
+                  </div>
+                  <Collapse in={isExpanded}>
+                    <div>
+                      <p> {blocking.reason}</p>
+                    </div>
+                  </Collapse>
+
                   <Button
-                    onClick={() => setIsExpanded(!isExpanded)}
-                    aria-controls={`blocking-${blocking.blockedTimeId}`}
-                    aria-expanded={isExpanded}
-                    variant='outline-primary'
-                    className='btn btn-outline'>
-                    <ChevronDown />
+                    onClick={() => deleteBlockedTime(blocking.blockedTimeId)}
+                    variant='outline-danger'>
+                    <Trash /> Ta bort
                   </Button>
                 </div>
-                <Button
-                  onClick={() => deleteBlockedTime()}
-                  variant='outline-danger'>
-                  <Trash /> Ta bort
-                </Button>
-              </div>
-            </ListGroup.Item>
-          ))}
-        </ListGroup>
+              </ListGroup.Item>
+            ))}
+          </ListGroup>
+        </>
       )}
     </>
   );
