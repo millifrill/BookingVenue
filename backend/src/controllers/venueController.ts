@@ -195,8 +195,8 @@ export const createVenue = async (
         capacity,
         pricePerHour,
         ...(hasDescription ? { description } : {}),
-        ...(hasImage ? { imageURL } : {})
-      }
+        ...(hasImage ? { imageURL } : {}),
+      },
     });
     res.status(201).json({
       message: 'Venue created successfully',
