@@ -2,13 +2,16 @@ import axios from 'axios';
 import { Button, Modal } from 'react-bootstrap';
 import { CalendarX, PlusLg } from 'react-bootstrap-icons';
 import type { Venue } from '../../types/Venue';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, lazy, Suspense } from 'react';
 import BlockedTimeList from '../BlockedTimeList/BlockedTimeList';
 import AddBlockedTimeForm from '../AddBlockedTimeForm/AddBlockedTimeForm';
 import { API_URL } from '../../utils/constants';
 import type { BlockedTime } from '../../types/BlockedTime';
 import { useAdminAuth } from '../../context/AdminContext/useAdminContext';
-// import styles from '../AddBlockedTimeForm/AddBlockedTimeForm.module.css';
+
+const ADDBLOCKEDTIMEFORM = lazy(
+  () => import('../AddBlockedTimeForm/AddBlockedTimeForm'),
+);
 
 export default function BlockedTimes({ venue }: { venue: Venue }) {
   const [showModal, setShowModal] = useState(false);
@@ -88,6 +91,13 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
               />
             </>
           )}
+          <Suspense fallback={<p>Laddar...</p>}>
+            <ADDBLOCKEDTIMEFORM
+              venueId={venue.venueId}
+              setShowAddBlockingForm={setShowAddBlockingForm}
+              reloadBlockings={reloadBlockings}
+            />
+          </Suspense>
         </Modal.Body>
       </Modal>
     </>

@@ -41,7 +41,7 @@ export default defineConfig({
             { env: { ...process.env, PGPASSWORD: process.env.PG_PASSWORD } },
           );
           execSync(
-            `psql -h ${process.env.PG_HOST} -U ${process.env.PG_USER} -d ${process.env.PG_DATABASE} -v ON_ERROR_STOP=1 -f ./backend/database/seed.sql`,
+            `psql -h ${process.env.PG_HOST} -U ${process.env.PG_USER} -d ${process.env.PG_DATABASE} -v ON_ERROR_STOP=1 -f ./backend/database/init.sql`,
             { env: { ...process.env, PGPASSWORD: process.env.PG_PASSWORD } },
           );
           return null;

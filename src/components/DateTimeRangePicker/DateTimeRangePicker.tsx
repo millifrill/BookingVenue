@@ -1,23 +1,23 @@
 import { Form } from 'react-bootstrap';
-import { HOURS } from '../../utils/constants';
-import styles from '../FilterBar/FilterBar.module.css';
-import { todayIso } from '../../utils/formatDate';
+import { HOURS_FROM, HOURS_TO } from '../../utils/constants';
+import styles from '../DateTimeRangePicker/DateTimeRangePicker.module.css';
+import { todayDateIso, todayTimeIso } from '../../utils/formatDate';
 
-export type DateTimeFilterValue = {
+export type DateTimeRangePickerValue = {
   date: string;
   from: string;
   to: string;
 };
 
-export type DateTimeFilterProps = {
-  value: DateTimeFilterValue;
-  onChange: (dateTime: DateTimeFilterValue) => void;
+export type DateTimeRangePickerProps = {
+  value: DateTimeRangePickerValue;
+  onChange: (dateTime: DateTimeRangePickerValue) => void;
 };
 
-export default function DateTimeFilter({
+export default function DateTimeRangePicker({
   value,
   onChange,
-}: DateTimeFilterProps) {
+}: DateTimeRangePickerProps) {
   function handleDateChange(e: React.ChangeEvent<HTMLInputElement>) {
     onChange({ ...value, date: e.target.value });
   }
@@ -43,33 +43,36 @@ export default function DateTimeFilter({
       </Form.Label>
       <Form.Group
         className='form-field'
-        controlId='filterDate'>
+        controlId='date'>
         <Form.Label className='form-field-label'>Datum</Form.Label>
         <Form.Control
-          data-cy='filter-date'
+          data-cy='date'
           className='form-field-control'
           type='date'
-          min={todayIso()}
+          min={todayDateIso()}
           value={value.date}
           onChange={handleDateChange}
         />
       </Form.Group>
-      <div className={styles['group']}>
+      <div className={`${styles['group']} ${styles['time-row']}`}>
         <Form.Group
           className='form-field'
-          controlId='filterTimeFrom'>
+          controlId='timeFrom'>
           <Form.Label className='form-field-label'>Från</Form.Label>
           <Form.Select
-            className={`form-field-control ${styles['select']}`}
+            className='form-field-control select'
             value={value.from}
             onChange={handleFromChange}
             disabled={!value.date}>
             <option value=''>--:--</option>
-            {HOURS.map((hour) => (
+            {HOURS_FROM.map((hour) => (
               <option
                 key={hour}
                 value={hour}
-                disabled={value.to !== '' && hour >= value.to}>
+                disabled={
+                  (todayDateIso() === value.date && hour <= todayTimeIso()) ||
+                  (value.to !== '' && hour >= value.to)
+                }>
                 {hour}
               </option>
             ))}
@@ -77,19 +80,22 @@ export default function DateTimeFilter({
         </Form.Group>
         <Form.Group
           className='form-field'
-          controlId='filterTimeTo'>
+          controlId='timeTo'>
           <Form.Label className='form-field-label'>Till</Form.Label>
           <Form.Select
-            className={`form-field-control ${styles['select']}`}
+            className='form-field-control select'
             value={value.to}
             onChange={handleToChange}
             disabled={!value.date}>
             <option value=''>--:--</option>
-            {HOURS.map((hour) => (
+            {HOURS_TO.map((hour) => (
               <option
                 key={hour}
                 value={hour}
-                disabled={value.from !== '' && hour <= value.from}>
+                disabled={
+                  (todayDateIso() === value.date && hour <= todayTimeIso()) ||
+                  (value.from !== '' && hour <= value.from)
+                }>
                 {hour}
               </option>
             ))}

@@ -1,0 +1,12 @@
+.group {
+  display: contents;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.time-row {
+  display: flex;
+  gap: var(--space-4);
+}

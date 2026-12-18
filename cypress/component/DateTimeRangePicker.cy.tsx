@@ -1,19 +1,23 @@
-import DateTimeFilter, {
-  DateTimeFilterValue,
-} from '../../src/components/DateTimeFilter/DateTimeFilter';
-import { todayIso } from '../../src/utils/formatDate';
+import DateTimeRangePicker, {
+  DateTimeRangePickerValue,
+} from '../../src/components/DateTimeRangePicker/DateTimeRangePicker';
+import { todayDateIso } from '../../src/utils/formatDate';
 
-const mountFilter = (value: DateTimeFilterValue) => {
+const mountFilter = (value: DateTimeRangePickerValue) => {
   const onChange = cy.stub().as('onChange');
   cy.mount(
-    <DateTimeFilter
+    <DateTimeRangePicker
       value={value}
       onChange={onChange}
     />,
   );
 };
 
-describe('DateTimeFilter', () => {
+describe('DateTimeRangePicker', () => {
+  beforeEach(() => {
+    cy.clock(new Date(2026, 11, 21, 9, 57));
+  });
+
   it('has a fieldset labeled that is visually hidden', () => {
     mountFilter({ date: '', from: '', to: '' });
 
@@ -39,13 +43,13 @@ describe('DateTimeFilter', () => {
   it('sets the min date of the date input to today', () => {
     mountFilter({ date: '', from: '', to: '' });
 
-    cy.get("[data-cy='filter-date']").should('have.attr', 'min', todayIso());
+    cy.get("[data-cy='date']").should('have.attr', 'min', todayDateIso());
   });
 
   it('calls onChange with the selected date when a date is chosen', () => {
     mountFilter({ date: '', from: '', to: '' });
 
-    cy.get("[data-cy='filter-date']").type('2026-12-30');
+    cy.get("[data-cy='date']").type('2026-12-30');
     cy.get('@onChange').should('have.been.calledOnceWith', {
       date: '2026-12-30',
       from: '',
@@ -100,6 +104,40 @@ describe('DateTimeFilter', () => {
       .should('be.disabled');
     cy.getByRole('combobox', { name: 'Från' })
       .find('option[value="15:00"]')
+      .should('be.enabled');
+  });
+
+  it('disables past hours in the from and to selects when the chosen date is today', () => {
+    mountFilter({ date: '2026-12-21', from: '', to: '' });
+
+    cy.getByRole('combobox', { name: 'Från' })
+      .find('option[value="09:00"]')
+      .should('be.disabled');
+    cy.getByRole('combobox', { name: 'Till' })
+      .find('option[value="09:00"]')
+      .should('be.disabled');
+    cy.getByRole('combobox', { name: 'Från' })
+      .find('option[value="11:00"]')
+      .should('be.enabled');
+    cy.getByRole('combobox', { name: 'Till' })
+      .find('option[value="11:00"]')
+      .should('be.enabled');
+  });
+
+  it('does not disable past hours in the from and to selects when the chosen date is in the future', () => {
+    mountFilter({ date: '2026-12-30', from: '', to: '' });
+
+    cy.getByRole('combobox', { name: 'Från' })
+      .find('option[value="09:00"]')
+      .should('be.enabled');
+    cy.getByRole('combobox', { name: 'Till' })
+      .find('option[value="09:00"]')
+      .should('be.enabled');
+    cy.getByRole('combobox', { name: 'Från' })
+      .find('option[value="11:00"]')
+      .should('be.enabled');
+    cy.getByRole('combobox', { name: 'Till' })
+      .find('option[value="11:00"]')
       .should('be.enabled');
   });
 });

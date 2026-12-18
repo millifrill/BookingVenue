@@ -1,6 +1,5 @@
 import Form from 'react-bootstrap/Form';
 import type { City } from '../../types/Venue';
-import styles from '../FilterBar/FilterBar.module.css';
 
 export type CityFilterProps = {
   cities: City[];
@@ -21,7 +20,7 @@ export default function CityFilter({
       controlId='cityFilter'>
       <Form.Label className='form-field-label'>Stad</Form.Label>
       <Form.Select
-        className={`form-field-control ${styles['select']}`}
+        className='form-field-control select'
         value={value ?? ALL_CITIES}
         onChange={(e) =>
           onChange(

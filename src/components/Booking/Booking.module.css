@@ -9,27 +9,6 @@
   gap: var(--space-4);
 }
 
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  flex: 1;
-}
-
-.time-row {
-  display: flex;
-  gap: var(--space-4);
-}
-
-.input {
-  padding-top: 14px;
-  padding-bottom: 14px;
-  padding-left: var(--space-5);
-  background-color: var(--color-surface);
-  border-color: var(--color-border);
-  border-radius: var(--radius-pill);
-}
-
 .summary {
   display: flex;
   align-items: center;

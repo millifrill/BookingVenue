@@ -18,11 +18,6 @@ interface Venue {
   imageURL: string;
 }
 
-interface Amenity {
-  amenityId: number;
-  name: string;
-}
-
 export const getVenues = async (_req: Request, res: Response) => {
   try {
     const result = await prisma.venue.findMany({
@@ -121,18 +116,12 @@ export const getVenueById = async (
   try {
     const result = await prisma.venue.findUnique({
       where: { venueId: Number(id) },
-      include: { city: true },
+      include: { city: true, venueamenity: { include: { amenity: true } } },
     });
     if (!result) {
       return res.status(404).json({ error: 'Venue not found', success: false });
     }
-    const amenities = await pgDatabase.query<Amenity>(
-      `SELECT a.amenityId AS "amenityId", a.name
-       FROM Amenity a
-       JOIN VenueAmenity va ON a.amenityId = va.amenityId
-       WHERE va.venueId = $1`,
-      [id],
-    );
+
     res.status(200).json({
       venueId: result.venueId,
       cityId: result.cityId,
@@ -145,7 +134,10 @@ export const getVenueById = async (
       capacity: result.capacity,
       pricePerHour: result.pricePerHour,
       imageURL: result.imageURL,
-      amenities: amenities.rows,
+      amenities: result.venueamenity.map((row) => ({
+        amenityId: row.amenity.amenityId,
+        name: row.amenity.name,
+      })),
     });
   } catch (err) {
     console.error('Error fetchig venue:', err);

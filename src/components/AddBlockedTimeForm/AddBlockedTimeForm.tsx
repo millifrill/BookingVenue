@@ -1,8 +1,8 @@
 import { useState, type SubmitEvent } from 'react';
 import { Button, Form } from 'react-bootstrap';
-import DateTimeFilter, {
-  type DateTimeFilterValue,
-} from '../DateTimeFilter/DateTimeFilter';
+import DateTimeRangePicker, {
+  type DateTimeRangePickerValue,
+} from '../DateTimeRangePicker/DateTimeRangePicker';
 import styles from '../AddBlockedTimeForm/AddBlockedTimeForm.module.css';
 import {
   API_URL,
@@ -24,7 +24,7 @@ export default function AddBlockedTimeForm({
 }) {
   const [reason, setReason] = useState<string>('');
   const { token } = useAdminAuth();
-  const [dateTime, setDateTime] = useState<DateTimeFilterValue>({
+  const [dateTime, setDateTime] = useState<DateTimeRangePickerValue>({
     date: '',
     from: '',
     to: '',
@@ -36,9 +36,6 @@ export default function AddBlockedTimeForm({
     string | null
   >(null);
   const [addError, setAddError] = useState<string | null>(null);
-  // const [blockedTimeAddedMessage, setBlockedTimeAddedMessage] = useState<
-  //   string | null
-  // >(null);
   const startTime = `${dateTime.date}T${dateTime.from}:00`;
   const endTime = `${dateTime.date}T${dateTime.to}:00`;
 
@@ -46,7 +43,6 @@ export default function AddBlockedTimeForm({
     e.preventDefault();
     setReasonErrorMessage(null);
     setDateTimeErrorMessage(null);
-    // setBlockedTimeAddedMessage(null);
     setAddError(null);
     if (reason.trim() === '') {
       setReasonErrorMessage('Du behöver ange en anledning');
@@ -95,7 +91,7 @@ export default function AddBlockedTimeForm({
           onChange={(e) => setReason(e.target.value)}
         />
       </Form.Group>
-      <DateTimeFilter
+      <DateTimeRangePicker
         value={dateTime}
         onChange={setDateTime}
       />
@@ -106,9 +102,6 @@ export default function AddBlockedTimeForm({
         <p className='error-message'>{dateTimeErrorMessage}</p>
       )}
       {addError && <p className={styles['error-message']}>{addError}</p>}
-      {/* {blockedTimeAddedMessage && (
-        <p className={styles['success-message']}>{blockedTimeAddedMessage}</p>
-      )} */}
       <Button
         className='w-100'
         type='submit'

@@ -4,6 +4,7 @@ import { Venue } from '../../src/types/Venue';
 import { MemoryRouter } from 'react-router-dom';
 import { AdminAuthContext } from '../../src/context/AdminContext/useAdminContext';
 import { VenueContext } from '../../src/context/VenueContext/useVenueContext';
+import { imageSrc } from '../../src/utils/imageSrc';
 
 const testVenue: Venue = {
   venueId: 3,
@@ -56,7 +57,7 @@ describe('VenueCard', () => {
 
   it('displays the correct venue information', () => {
     cy.getByRole('img', { name: testVenue.name })
-      .should('have.attr', 'src', testVenue.imageURL)
+      .should('have.attr', 'src', imageSrc(testVenue.imageURL, 'medium'))
       .and('be.visible');
     cy.getByRole('heading', { name: testVenue.name }).should('be.visible');
     cy.contains('span', testVenue.cityName).should('be.visible');
