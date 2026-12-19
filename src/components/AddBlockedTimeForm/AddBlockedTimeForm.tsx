@@ -6,46 +6,53 @@ import DateTimeRangePicker, {
 import styles from '../AddBlockedTimeForm/AddBlockedTimeForm.module.css';
 import {
   API_URL,
-  FAILED_MESSAGE,
   LOGGED_OUT_MESSAGE,
   SELECT_TIME_MESSAGE,
 } from '../../utils/constants';
 import axios from 'axios';
 import { useAdminAuth } from '../../context/AdminContext/useAdminContext';
 
-export default function AddBlockedTimeForm({ venueId }: { venueId: number }) {
-  const [reason, setReason] = useState<string>('');
+export default function AddBlockedTimeForm({
+  venueId,
+  setShowAddBlockingForm,
+  setSuccessMsg,
+  errorMsg,
+  setErrorMsg,
+  reloadBlockings,
+  clearMessages,
+}: {
+  venueId: number;
+  errorMsg: string | null;
+  setShowAddBlockingForm: (value: boolean) => void;
+  setSuccessMsg: (value: string | null) => void;
+  setErrorMsg: (value: string | null) => void;
+  reloadBlockings: () => void;
+  clearMessages: () => void;
+}) {
   const { token, setToken, setIsLoggedIn } = useAdminAuth();
   const [dateTime, setDateTime] = useState<DateTimeRangePickerValue>({
     date: '',
     from: '',
     to: '',
   });
-  const [reasonErrorMessage, setReasonErrorMessage] = useState<string | null>(
-    null,
-  );
-  const [dateTimeErrorMessage, setDateTimeErrorMessage] = useState<
-    string | null
-  >(null);
-  const [addError, setAddError] = useState<string | null>(null);
-  const [blockedTimeAddedMessage, setBlockedTimeAddedMessage] = useState<
-    string | null
-  >(null);
+  const [reason, setReason] = useState<string>('');
+  const [reasonErrorMsg, setReasonErrorMsg] = useState<string | null>(null);
+  const [dateTimeErrorMsg, setDateTimeErrorMsg] = useState<string | null>(null);
   const startTime = `${dateTime.date}T${dateTime.from}:00`;
   const endTime = `${dateTime.date}T${dateTime.to}:00`;
 
   async function handleAddBlockedTime(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    setReasonErrorMessage(null);
-    setDateTimeErrorMessage(null);
-    setBlockedTimeAddedMessage(null);
-    setAddError(null);
+    setReasonErrorMsg(null);
+    setDateTimeErrorMsg(null);
+    clearMessages();
+
     if (reason.trim() === '') {
-      setReasonErrorMessage('Du behöver ange en anledning');
+      setReasonErrorMsg('Du behöver ange en anledning');
       return;
     }
     if (dateTime.date === '' || dateTime.from === '' || dateTime.to === '') {
-      setDateTimeErrorMessage(SELECT_TIME_MESSAGE);
+      setDateTimeErrorMsg(SELECT_TIME_MESSAGE);
       return;
     }
 
@@ -57,7 +64,9 @@ export default function AddBlockedTimeForm({ venueId }: { venueId: number }) {
           headers: { Authorization: `Bearer ${token}` },
         },
       );
-      setBlockedTimeAddedMessage('Blockeringen har lagts till');
+      setSuccessMsg('Blockeringen har lagts till');
+      setShowAddBlockingForm(false);
+      reloadBlockings();
     } catch (error) {
       if (
         axios.isAxiosError(error) &&
@@ -65,10 +74,17 @@ export default function AddBlockedTimeForm({ venueId }: { venueId: number }) {
       ) {
         setToken(null);
         setIsLoggedIn(false);
-        setAddError(LOGGED_OUT_MESSAGE);
+        setErrorMsg(LOGGED_OUT_MESSAGE);
         return;
       }
-      setAddError(FAILED_MESSAGE);
+      if (axios.isAxiosError(error) && error.response?.status === 409) {
+        setErrorMsg(
+          'Lokalen har redan en bokning eller blockering och kan inte blockeras',
+        );
+        return;
+      }
+      console.error('Failed to add blocking', error);
+      setErrorMsg('Misslyckades med att lägga till blockeringen');
     }
   }
 
@@ -91,21 +107,14 @@ export default function AddBlockedTimeForm({ venueId }: { venueId: number }) {
         value={dateTime}
         onChange={setDateTime}
       />
-      {reasonErrorMessage && (
-        <p className='error-message'>{reasonErrorMessage}</p>
-      )}
-      {dateTimeErrorMessage && (
-        <p className='error-message'>{dateTimeErrorMessage}</p>
-      )}
-      {addError && <p className='error-message'>{addError}</p>}
-      {blockedTimeAddedMessage && (
-        <p className={styles['success-message']}>{blockedTimeAddedMessage}</p>
-      )}
+      {reasonErrorMsg && <p className='error-message'>{reasonErrorMsg}</p>}
+      {dateTimeErrorMsg && <p className='error-message'>{dateTimeErrorMsg}</p>}
+      {errorMsg && <p className='error-message'>{errorMsg}</p>}
       <Button
         className='w-100'
         type='submit'
         variant='primary'>
-        Bekräfta blockering
+        Lägg till blockering
       </Button>
     </Form>
   );

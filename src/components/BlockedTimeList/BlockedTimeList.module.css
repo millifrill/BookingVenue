@@ -1,0 +1,54 @@
+.no-blockings {
+  margin: var(--space-7) auto;
+  text-align: center;
+}
+
+.list-group {
+  padding: var(--space-3) 0 0;
+}
+
+.blocking-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.delete {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.blocking-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.reason-toggle {
+  border: none;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  width: 100%;
+}
+
+.reason {
+  display: block;
+  width: 90%;
+}
+
+.reason-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  width: 90%;
+  overflow: hidden;
+  margin: var(--space-2) 0;
+}
