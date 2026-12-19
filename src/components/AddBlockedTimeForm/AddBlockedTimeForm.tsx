@@ -19,6 +19,7 @@ export default function AddBlockedTimeForm({
   errorMsg,
   setErrorMsg,
   reloadBlockings,
+  clearMessages,
 }: {
   venueId: number;
   errorMsg: string | null;
@@ -26,6 +27,7 @@ export default function AddBlockedTimeForm({
   setSuccessMsg: (value: string | null) => void;
   setErrorMsg: (value: string | null) => void;
   reloadBlockings: () => void;
+  clearMessages: () => void;
 }) {
   const { token, setToken, setIsLoggedIn } = useAdminAuth();
   const [dateTime, setDateTime] = useState<DateTimeRangePickerValue>({
@@ -43,8 +45,7 @@ export default function AddBlockedTimeForm({
     e.preventDefault();
     setReasonErrorMsg(null);
     setDateTimeErrorMsg(null);
-    setErrorMsg(null);
-    setSuccessMsg(null);
+    clearMessages();
 
     if (reason.trim() === '') {
       setReasonErrorMsg('Du behöver ange en anledning');
@@ -113,7 +114,7 @@ export default function AddBlockedTimeForm({
         className='w-100'
         type='submit'
         variant='primary'>
-        Bekräfta blockering
+        Lägg till blockering
       </Button>
     </Form>
   );

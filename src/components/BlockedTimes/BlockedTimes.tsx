@@ -29,6 +29,12 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
   function handleClose() {
     setShowModal(false);
     setShowAddBlockingForm(false);
+    clearMessages();
+  }
+
+  function clearMessages() {
+    setErrorMsg(null);
+    setSuccessMsg(null);
   }
 
   useEffect(() => {
@@ -90,12 +96,16 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
                 setErrorMsg={setErrorMsg}
                 setSuccessMsg={setSuccessMsg}
                 reloadBlockings={reloadBlockings}
+                clearMessages={clearMessages}
               />
             </Suspense>
           ) : (
             <>
               <Button
-                onClick={() => setShowAddBlockingForm(true)}
+                onClick={() => {
+                  setShowAddBlockingForm(true);
+                  clearMessages();
+                }}
                 variant='outline'
                 className={styles['add-block-btn']}>
                 <PlusLg /> Lägg till blockering
@@ -107,6 +117,7 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
                 successMsg={successMsg}
                 setSuccessMsg={setSuccessMsg}
                 reloadBlockings={reloadBlockings}
+                clearMessages={clearMessages}
               />
             </>
           )}

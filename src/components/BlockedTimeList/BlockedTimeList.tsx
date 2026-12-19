@@ -16,6 +16,7 @@ export default function BlockedTimeList({
   successMsg,
   setSuccessMsg,
   reloadBlockings,
+  clearMessages,
 }: {
   allBlockings: BlockedTime[];
   errorMsg: string | null;
@@ -23,13 +24,13 @@ export default function BlockedTimeList({
   successMsg: string | null;
   setSuccessMsg: (value: string | null) => void;
   reloadBlockings: () => void;
+  clearMessages: () => void;
 }) {
   const { token, setToken, setIsLoggedIn } = useAdminAuth();
   const [isExpandedId, setIsExpandedId] = useState<number | null>(null);
 
   async function deleteBlockedTime(blockedTimeId: number) {
-    setErrorMsg(null);
-    setSuccessMsg(null);
+    clearMessages();
 
     try {
       await axios.delete(`${API_URL}/blocked-time/${blockedTimeId}`, {
@@ -102,6 +103,7 @@ export default function BlockedTimeList({
                           ? null
                           : blocking.blockedTimeId,
                       );
+                      clearMessages();
                     }}>
                     <span
                       className={
