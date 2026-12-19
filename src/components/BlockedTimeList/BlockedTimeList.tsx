@@ -1,18 +1,16 @@
 import { useState } from 'react';
 import ListGroup from 'react-bootstrap/ListGroup';
 import Button from 'react-bootstrap/Button';
-import Collapse from 'react-bootstrap/Collapse';
 import type { BlockedTime } from '../../types/BlockedTime';
-import { ChevronDown, Trash } from 'react-bootstrap-icons';
-import type { Venue } from '../../types/Venue';
+import { Trash } from 'react-bootstrap-icons';
 import { API_URL, LOGGED_OUT_MESSAGE } from '../../utils/constants';
 import axios from 'axios';
 import { useAdminAuth } from '../../context/AdminContext/useAdminContext';
 import EventDateTime from '../EventDateTime/EventDateTime';
+import styles from '../BlockedTimeList/BlockedTimeList.module.css';
 
 export default function BlockedTimeList({
   allBlockings,
-  venue,
   errorMsg,
   setErrorMsg,
   successMsg,
@@ -20,7 +18,6 @@ export default function BlockedTimeList({
   reloadBlockings,
 }: {
   allBlockings: BlockedTime[];
-  venue: Venue;
   errorMsg: string | null;
   setErrorMsg: (value: string | null) => void;
   successMsg: string | null;
@@ -28,7 +25,7 @@ export default function BlockedTimeList({
   reloadBlockings: () => void;
 }) {
   const { token, setToken, setIsLoggedIn } = useAdminAuth();
-  const [isExpanded, setIsExpanded] = useState(true);
+  const [isExpandedId, setIsExpandedId] = useState<number | null>(null);
 
   async function deleteBlockedTime(blockedTimeId: number) {
     setErrorMsg(null);
@@ -65,7 +62,7 @@ export default function BlockedTimeList({
         </p>
       )}
       {allBlockings.length === 0 ? (
-        <p>Det finns inga blockeringar för {venue.name}</p>
+        <p className={styles['no-blockings']}>Inga blockeringar</p>
       ) : (
         <>
           {errorMsg && (
@@ -75,36 +72,46 @@ export default function BlockedTimeList({
               {errorMsg}
             </p>
           )}
-
           <ListGroup variant='flush'>
             {allBlockings.map((blocking) => (
-              <ListGroup.Item>
-                <div>
-                  <div id={`blocking-${blocking.blockedTimeId}`}>
-                    <EventDateTime
-                      startTime={blocking.startTime}
-                      endTime={blocking.endTime}
-                    />
+              <ListGroup.Item
+                className={styles['list-group']}
+                key={blocking.blockedTimeId}>
+                <div className={styles['blocking-row']}>
+                  <EventDateTime
+                    startTime={blocking.startTime}
+                    endTime={blocking.endTime}
+                  />
+                  <div>
                     <Button
-                      onClick={() => setIsExpanded(!isExpanded)}
-                      aria-controls={`blocking-${blocking.blockedTimeId}`}
-                      aria-expanded={isExpanded}
-                      variant='outline-primary'
-                      className='btn btn-outline'>
-                      <ChevronDown />
+                      onClick={() => deleteBlockedTime(blocking.blockedTimeId)}
+                      variant='outline-danger'
+                      className={styles['delete']}>
+                      <Trash size={18} />
                     </Button>
                   </div>
-                  <Collapse in={isExpanded}>
-                    <div>
-                      <p> {blocking.reason}</p>
-                    </div>
-                  </Collapse>
-
-                  <Button
-                    onClick={() => deleteBlockedTime(blocking.blockedTimeId)}
-                    variant='outline-danger'>
-                    <Trash /> Ta bort
-                  </Button>
+                </div>
+                <div className={styles['blocking-summary']}>
+                  <button
+                    type='button'
+                    area-expanded={`blocking-${blocking.blockedTimeId}`}
+                    className={styles['reason-toggle']}
+                    onClick={() => {
+                      setIsExpandedId(
+                        isExpandedId === blocking.blockedTimeId
+                          ? null
+                          : blocking.blockedTimeId,
+                      );
+                    }}>
+                    <span
+                      className={
+                        isExpandedId === blocking.blockedTimeId
+                          ? styles['reason']
+                          : styles['reason-clamped']
+                      }>
+                      {blocking.reason}
+                    </span>
+                  </button>
                 </div>
               </ListGroup.Item>
             ))}

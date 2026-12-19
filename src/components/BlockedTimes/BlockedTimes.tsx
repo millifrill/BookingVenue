@@ -102,7 +102,6 @@ export default function BlockedTimes({ venue }: { venue: Venue }) {
               </Button>
               <BlockedTimeList
                 allBlockings={allBlockings}
-                venue={venue}
                 errorMsg={errorMsg}
                 setErrorMsg={setErrorMsg}
                 successMsg={successMsg}
