@@ -1,73 +1,116 @@
-# React + TypeScript + Vite
+# BookingVenue
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+BookingVenue is a web app for booking venues for meetings, parties and hobbies. It offers handpicked venues in seven cities, bookable by the hour.
 
-Currently, two official plugins are available:
+## Tech stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Frontend**: `React`, `TypeScript`, `Vite`, `React Bootstrap`, `CSS Modules`
 
-## React Compiler
+**Backend**: `Express`, `TypeScript`, `Prisma`, `PostgreSQL`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Testing**: `Cypress`, `Cucumber`
 
-## Expanding the ESLint configuration
+**Docker**: `Docker`, `Docker Compose`
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Requirements
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+You can run the project either with `Docker` or with `npm`. Choose one of the options and make sure you have its requirements installed. If not, click the links to download and install them.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Option 1: Docker - to run the app quickly
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+
+Frontend, backend and database all run in containers, so nothing else needs to be installed.
+
+### Option 2: For local development (npm run dev)
+
+- [Node.js](https://nodejs.org/)
+- [PostgreSQL](https://www.postgresql.org/)
+
+## Project setup
+
+### Clone the repository
+
+```bash
+git clone https://github.com/millifrill/BookingVenue.git
+cd BookingVenue
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Environment variables
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x';
-import reactDom from 'eslint-plugin-react-dom';
+- Create your own `.env` file(s) by copying the `.env.example` in the project root and backend folder and fill in the values.
+- In `backend/.env` use your existing Postgres user and password that you created when you installed PostgreSQL. Choose any name for the database name. You will create the database in a later step.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+If you choose to use Docker you only need the root `.env`.
+
+## Run the app with Docker
+
+```bash
+docker compose up --build
+```
+
+Open http://localhost:80/ with your browser to see the result.
+
+## Run the app in development (npm run dev)
+
+### Create a database, tables and seed data
+
+- Replace `johndoe` with your Postgres user and `mydb` with the database name you chose in `backend/.env`.
+- Run the commands in this order.
+
+```bash
+createdb -U johndoe mydb
+psql -U johndoe -d mydb -f backend/database/schema.sql
+psql -U johndoe -d mydb -f backend/database/init.sql
+```
+
+### Install dependencies (frontend and backend)
+
+```bash
+npm install
+cd backend
+npm install
+```
+
+### Generate Prisma
+
+```bash
+npx prisma generate
+```
+
+### Start the app
+
+For frontend in one terminal (from the project root):
+
+```bash
+npm run dev
+```
+
+For backend in another terminal:
+
+```bash
+cd backend
+npm run dev
+```
+
+Open http://127.0.0.1:5173/ or http://localhost:5173/ with your browser to see the result.
+
+## Testing
+
+### Run Cypress component tests
+
+```bash
+npm run test:component
+```
+
+### Run Cypress E2E tests
+
+```bash
+npm run test:e2e
+```
+
+### Run Cypress component and E2E tests at the same time
+
+```bash
+npm run test
 ```
